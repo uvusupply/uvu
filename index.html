@@ -3,258 +3,315 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UVU Supply · Running gear that keeps pace</title>
-<meta name="description" content="Running gear from UVU Supply. Live stock and prices: what's ready now, what's on the way, and what just sold.">
-<meta property="og:title" content="UVU Supply · Running gear that keeps pace">
-<meta property="og:description" content="Live stock: what's ready now, what's on the way, and what just sold.">
-<meta name="theme-color" content="#0a0a0a">
-
+<title>UVU Supply · Shop running gear by size</title>
+<meta name="description" content="Running singlets, tees, half tights, shorts and socks from UVU Supply. See live stock and prices, pick your size, and DM to order.">
+<meta property="og:title" content="UVU Supply · Shop running gear by size">
+<meta property="og:description" content="Live stock and prices. Pick your size, then DM us to order.">
+<meta name="theme-color" content="#000000">
+<script data-goatcounter="https://uvusupply.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
-:root{--bg:#0a0a0a;--card:#141414;--card2:#1b1b1b;--line:#262626;--text:#f5f5f5;--muted:#9a9a9a;--brand:#DE1D4B;--ok:#3ecf8e;--warn:#f5a524;
---display:"Avenir Next Condensed","Helvetica Neue Condensed","Roboto Condensed","Arial Narrow",Impact,system-ui,sans-serif}
+:root{--bg:#000;--tile:#161617;--tile2:#232325;--line:#2f2f32;--text:#f5f5f7;--soft:#d2d2d7;--muted:#a1a1a6;--brand:#DE1D4B;--link:#ff6b8b;--ok:#4cd787;--warn:#ffb340;--paper:#f5f5f7;--ink:#111113;
+--gut:max(20px,calc((100% - 1200px)/2));--ease:cubic-bezier(.32,.72,0,1)}
 *{box-sizing:border-box}
-html{color-scheme:dark;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+html{color-scheme:dark;scrollbar-gutter:stable;background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;display:block}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.wrap{max-width:1160px;margin:0 auto;padding-left:16px;padding-right:16px}
-.disp{font-family:var(--display);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+button{font:inherit;letter-spacing:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+h1,h2,h3,p{margin:0}
+a{color:var(--link)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{padding-left:var(--gut);padding-right:var(--gut)}
+.big{font-size:clamp(34px,5.4vw,64px);line-height:1.04;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border:0;border-radius:999px;padding:12px 24px;font-weight:600;text-align:center;text-decoration:none;color:var(--text);background:var(--tile2);cursor:pointer;transition:transform .25s var(--ease),background .2s}
+.btn:active,.card:active .ph,.pick:active .ph,.tile:active{transform:scale(.975)}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.white{background:var(--paper);color:var(--ink)}
+.btn.small{min-height:44px;padding:8px 18px;font-size:15px}
+@media(hover:hover){.btn:hover{background:#343437}.btn.primary:hover{background:#c8173f}.btn.white:hover{background:#fff}}
 
-/* Hero: a night track, lanes running off to the right */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:calc(22px + env(safe-area-inset-top)) 0 34px;
-  background:radial-gradient(120% 90% at 85% 0%,rgba(222,29,75,.28),transparent 60%),var(--bg)}
-.lanes{position:absolute;inset:0;pointer-events:none;opacity:.5;transform:skewX(-18deg) scale(1.3);
-  background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,255,255,.055) 118px 120px)}
-.streak{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--brand));animation:streak 3.2s linear infinite}
-.streak:nth-child(1){top:22%;width:180px}
-.streak:nth-child(2){top:48%;width:120px;animation-delay:1.1s;animation-duration:2.6s}
-.streak:nth-child(3){top:74%;width:240px;animation-delay:2s;animation-duration:3.8s}
-@keyframes streak{from{left:-260px;opacity:0}15%{opacity:1}to{left:110%;opacity:0}}
-.hero .wrap{position:relative}
-.brand{display:inline-flex;align-items:flex-end;gap:10px;text-decoration:none;color:var(--text)}
-.brand .bars{display:flex;flex-direction:column;gap:4px;padding-bottom:5px}
-.brand .bars i{display:block;height:4px;border-radius:2px;background:var(--brand)}
-.brand b{font-size:30px;line-height:.9;font-weight:900;letter-spacing:-.02em}
-.brand small{display:block;color:var(--brand);font-size:10px;font-weight:800;letter-spacing:.5em;margin-top:4px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:end;margin-top:34px}
-.hero h1{margin:0;font-size:clamp(46px,9vw,104px);line-height:.88}
-.hero h1 em{font-style:inherit;color:var(--brand);display:block}
-.lede{margin:16px 0 0;color:#cfcfcf;font-size:17px;max-width:46ch}
-.order{margin:8px 0 0;font-weight:600}
-.order a{color:var(--brand);font-weight:800;text-decoration:none;border-bottom:1px solid rgba(222,29,75,.45)}
-.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn.small{padding:7px 13px;font-size:13px}
+/* Nav */
+.bar{position:relative;z-index:10;background:rgba(0,0,0,.9);padding-top:env(safe-area-inset-top)}
+.bar .wrap{display:flex;align-items:center;gap:4px;height:60px}
+.brand{display:inline-flex;align-items:center;gap:9px;margin-right:auto;min-height:44px;text-decoration:none;color:var(--text);font-size:20px;font-weight:800;letter-spacing:-.03em}
+.brand span{font-weight:500;color:var(--muted)}
+.brand svg{width:26px;height:18px;fill:var(--brand)}
+.bar a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--soft);font-size:15px;text-decoration:none}
+.bar a.go:hover{color:#fff}
+.bar .btn{min-height:44px;padding:0 18px;font-size:15px;margin-left:6px}
 
-/* Full gallery banner */
-.gal{display:block;width:100%;max-width:520px;margin-top:22px;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--brand);color:#fff;text-align:left;cursor:pointer;box-shadow:0 10px 40px rgba(222,29,75,.35);transition:transform .15s}
-.gal:hover{transform:translateY(-2px)}
-.gal:focus-visible{outline-color:#fff}
-.gal-ph{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
-.gal-ph img{width:100%;height:92px;object-fit:cover}
-.gal-t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 14px}
-.gal-t b{display:block;font-size:clamp(26px,5vw,34px);line-height:1}
-.gal-t small{display:block;font-size:14px;font-weight:600;margin-top:4px}
-.gal-t i{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--brand);font-style:normal;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+/* Hero */
+.hero{padding-top:clamp(28px,5vw,72px)}
+.hero h1{font-size:clamp(46px,12.6vw,88px);line-height:.96;font-weight:700;letter-spacing:-.05em}
+.hero h1 em{display:block;font-style:normal;color:var(--brand)}
+.lede{margin-top:18px;color:var(--soft);font-size:clamp(18px,2vw,21px);line-height:1.4;max-width:34ch;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cta .btn{flex:1 1 auto;padding:12px 16px;white-space:nowrap}
 
-/* Stats as race bibs */
-.bibs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px;max-width:520px}
-.bib{position:relative;background:#f4f1ea;color:#111;border:0;border-radius:8px;padding:14px 8px 10px;text-align:center;cursor:pointer;transition:transform .15s;
-  background-image:radial-gradient(circle at 9px 9px,#0a0a0a 2.5px,transparent 3px),radial-gradient(circle at calc(100% - 9px) 9px,#0a0a0a 2.5px,transparent 3px)}
-.bib:hover{transform:translateY(-2px) rotate(-1deg)}
-.bib b{display:block;font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(34px,6vw,52px);line-height:.95}
-.bib span{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-top:2px solid var(--brand);margin:6px 6px 0;padding-top:5px}
+.more-l{display:none;gap:24px;margin-top:6px}
+.more-l a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);font-size:16px;text-underline-offset:4px}
 
-/* Just sold feed */
-.feed h2{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--brand);display:flex;align-items:center;gap:8px;text-transform:uppercase}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:pulse 1.6s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(222,29,75,.7)}100%{box-shadow:0 0 0 12px rgba(222,29,75,0)}}
-.feed-row{display:grid;gap:8px}
-.sold-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:rgba(20,20,20,.86);border:1px solid var(--line);border-radius:12px;padding:8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.sold-item .th{width:64px;height:64px;border-radius:8px;background:var(--card2);object-fit:cover}
-.sold-item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sold-item span{color:var(--muted);font-size:13px}
-.stamp{font-family:var(--display);font-style:italic;font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--brand);border:2px solid var(--brand);border-radius:6px;padding:2px 7px;transform:rotate(-6deg);text-transform:uppercase}
+/* Ready-now rail */
+#picks{overflow-x:clip}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(32px,5vw,64px);min-height:44px}
+.rail-head h2{font-size:21px;font-weight:600;letter-spacing:-.02em}
+.arrows{display:none;gap:8px}
+.round{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--tile2);cursor:pointer}
+.round svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:12px var(--gut) 8px;scroll-padding-inline:var(--gut);animation:glide .8s var(--ease) backwards}
+.rail::-webkit-scrollbar{display:none}
+.pick{flex:0 0 clamp(220px,62vw,330px);scroll-snap-align:start;border:0;padding:0;background:none;text-align:left;cursor:pointer}
+@keyframes glide{from{transform:translateX(90px)}}
 
-/* Next drop strip */
-.drop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;border:0;border-bottom:1px solid var(--line);background:#111;color:var(--text);padding:11px 16px;cursor:pointer;font-size:14px;text-align:center}
-.drop b{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--warn)}
+/* Photos */
+.ph{position:relative;display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:var(--tile);transition:transform .25s var(--ease)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+@media(hover:hover){.card:hover .ph img,.pick:hover .ph img{transform:scale(1.045)}}
+.ph.none{display:flex;align-items:center;justify-content:center;color:#55555a;font-weight:800;font-size:30px;letter-spacing:-.04em}
+.more{position:absolute;right:10px;bottom:10px;font-size:13px;font-weight:600;line-height:1;border-radius:999px;padding:6px 10px;background:rgba(0,0,0,.72);color:#fff}
+.nm{display:block;font-weight:600;line-height:1.25;letter-spacing:-.015em;overflow-wrap:anywhere}
+.pick .nm{margin-top:12px}
+.price{display:block;color:var(--soft);font-variant-numeric:tabular-nums}
 
-/* Filters */
-.shop-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;padding-top:26px}
-.shop-head h2{margin:0;font-size:clamp(28px,5vw,44px);line-height:1}
-input[type=search]{flex:0 1 300px;min-width:0;width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:10px 16px;font:inherit}
-.controls{position:sticky;top:0;z-index:5;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:14px;padding:10px 0}
-.scroller{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center}
+/* Tiles */
+.tiles{display:grid;gap:14px;margin-top:clamp(40px,6vw,80px)}
+.tile{display:flex;flex-direction:column;width:100%;min-width:0;border:0;border-radius:28px;padding:24px;background:var(--tile);text-align:left;overflow:hidden;transition:transform .25s var(--ease)}
+button.tile{cursor:pointer}
+.tile h2,.tile .h{display:block;font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.tile .s{display:block;margin-top:6px;color:var(--muted);font-size:16px}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pair{display:flex;flex-direction:column;gap:14px;flex:1}
+.pair .tile{flex:1 0 auto}
+.side:not(:has(.tile:not([hidden]))),.pair:not(:has(.tile:not([hidden]))){display:none}
+.wall{padding:0}
+.wall .pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;flex:1}
+.wall .pics img{width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.wall .t{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px 24px}
+.wall .round{background:var(--brand);color:#fff}
+.sizes{background:var(--brand);color:#fff}
+.sizes .s{color:#fff}
+.sizes div{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sizes button{min-width:60px;min-height:52px;border:0;border-radius:16px;padding:6px 14px;background:#fff;color:var(--ink);font-weight:700;line-height:1.15;cursor:pointer;transition:transform .25s var(--ease)}
+.sizes button:active{transform:scale(.94)}
+.sizes small{display:block;font-size:13px;font-weight:500;color:#5c5c61}
+.list{display:grid;gap:12px;margin-top:auto;padding-top:20px}
+.list span.r{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;line-height:1.3}
+.list .ph{width:52px;border-radius:12px;font-size:13px}
+.list small{display:block;font-size:14px;color:var(--muted)}
+.sold-t{background:var(--paper);color:var(--ink)}
+.sold-t .s,.sold-t small{color:#5c5c61}
+.sold-t .ph{background:#e3e3e6}
+
+/* Shop */
+main{scroll-margin-top:0;padding-top:clamp(64px,9vw,120px)}
+.shop-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+input[type=search]{flex:1 1 260px;max-width:360px;min-width:0;min-height:48px;background:var(--tile2);border:0;color:var(--text);border-radius:14px;padding:10px 16px;font:inherit;-webkit-appearance:none;appearance:none}
+input::placeholder{color:var(--muted);opacity:1}
+.controls{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.9);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);margin-top:16px;padding:8px 0}
+.scroller{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center;padding-top:4px;padding-bottom:4px}
 .scroller::-webkit-scrollbar{display:none}
-.scroller + .scroller{margin-top:8px}
-.tab,.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;cursor:pointer;white-space:nowrap}
-.tab{padding:8px 16px;font-weight:700}
-.tab small{color:var(--muted);font-weight:600;margin-left:4px}
-.tab[aria-pressed=true]{background:var(--text);border-color:var(--text);color:#111}
-.tab[aria-pressed=true] small{color:#444}
-.tab.all{border-color:var(--brand)}
+.scroller :focus-visible{outline-offset:-5px}
+.scroller .tab[aria-pressed=true]:not(.all):focus-visible{outline-color:var(--brand)}
+.tab,.chip{flex:none;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.tab{min-height:44px;padding:0 18px;background:var(--tile2);font-size:16px;font-weight:600}
+.tab small{color:var(--muted);font-size:14px;font-weight:500;margin-left:6px}
+.tab[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.tab[aria-pressed=true] small{color:#5c5c61}
 .tab.all[aria-pressed=true]{background:var(--brand);color:#fff}
 .tab.all[aria-pressed=true] small{color:#fff}
-.chip{padding:5px 12px;font-size:13px;color:#d0d0d0}
-.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
-.lbl{flex:none;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.sep{flex:none;width:1px;height:18px;background:var(--line);margin:0 4px}
-.count{color:var(--muted);font-size:13px;margin:14px 0 4px}
-
-/* Cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:6px 0 48px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;
-  transition:transform .18s,border-color .18s;animation:rise .45s both}
-.card:hover{transform:translateY(-4px);border-color:#3a3a3a}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.ph{position:relative;aspect-ratio:4/5;background:var(--card2);overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .ph img{transform:scale(1.04)}
-.ph.none{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(-60deg,#181818 0 14px,#141414 14px 28px);color:#3d3d3d;font-family:var(--display);font-style:italic;font-weight:800;font-size:30px;letter-spacing:.04em}
-.badge{position:absolute;left:10px;top:10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:rgba(10,10,10,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.badge.ready{color:var(--ok)}.badge.way{color:var(--warn)}.badge.gone{color:var(--muted)}
-.more{position:absolute;right:10px;bottom:10px;font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;background:rgba(10,10,10,.75)}
-.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.cat{color:var(--brand);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.cb h3{margin:0;font-size:17px;line-height:1.2}
-.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.pill{font-size:12px;font-weight:800;border-radius:6px;padding:3px 8px;border:1.5px solid var(--ok);color:var(--ok)}
-.pill.w{border-style:dashed;border-color:var(--warn);color:var(--warn)}
-.pill.x{border-color:#333;color:#666;text-decoration:line-through}
-.meta{color:var(--muted);font-size:13px;margin-top:auto;padding-top:4px}
-.price{font-family:var(--display);font-style:italic;font-weight:800;font-size:20px;line-height:1}
-.price small{font-family:inherit;font-style:normal;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
-.sold-card .ph img{filter:grayscale(.5)}
-.grid.gallery{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.chip{min-height:40px;padding:0 14px;background:none;color:var(--soft);font-size:15px;box-shadow:inset 0 0 0 1px var(--line)}
+.chip[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--text);color:#fff;font-weight:600}
+.lbl{flex:none;color:var(--muted);font-size:14px;padding-right:2px}
+.lbl.n2{margin-left:12px}
+.count{color:var(--muted);font-size:15px;min-height:22px;margin:14px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:36px 18px}
+.grid.gallery{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 14px}
+.card{display:block;min-width:0;width:100%;border:0;padding:0;background:none;text-align:left;cursor:pointer}
+.card .ph{margin-bottom:12px}
+.fresh .card{animation:rise .5s var(--ease) backwards}
+@keyframes rise{from{transform:translateY(22px)}}
+.stat{display:flex;align-items:center;gap:6px;font-size:14px;line-height:1.3;margin-bottom:3px;color:var(--muted)}
+.stat::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.stat.ready{color:var(--ok)}.stat.way{color:var(--warn)}
+.card .price{margin-top:2px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.pill{font-size:13px;font-weight:600;line-height:1;border-radius:8px;padding:6px 9px;background:var(--tile2)}
+.pill.w{background:none;box-shadow:inset 0 0 0 1px var(--warn);color:var(--warn)}
+.meta{display:block;color:var(--muted);font-size:14px;margin-top:7px}
 .gallery .pills,.gallery .meta{display:none}
-.empty{color:var(--muted);text-align:center;padding:60px 0;grid-column:1/-1}
+.empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:56px 0}
+.empty .btn{margin-top:18px}
 
 /* Detail sheet */
-dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);padding:0;width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:hidden}
-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
-.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:calc(100dvh - 24px)}
-.dl-g{position:relative;background:#000;min-height:0}
+dialog{border:0;border-radius:28px;background:var(--tile);color:var(--text);padding:0;width:min(980px,calc(100% - 48px));max-width:none;max-height:calc(100dvh - 48px);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:pop .35s var(--ease)}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+@keyframes sheet{from{transform:translateY(100%)}}
+.dl{display:flex;flex:1 1 auto;min-height:0}
+.dl-g{position:relative;flex:0 0 50%;min-width:0;background:#0b0b0c}
 .slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .slides::-webkit-scrollbar{display:none}
-.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;aspect-ratio:4/5}
-.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
-.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .2s}
-.dots i.on{background:#fff;width:16px;border-radius:3px}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
-.nav.prev{left:8px}.nav.next{right:8px}
-@media (hover:none){.nav{display:none}}
-.dl-b{padding:22px;overflow-y:auto}
-.dl-b h2{margin:4px 0 0;font-size:26px;line-height:1.1}
-.rows{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
-.rows li{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.size{font-weight:800;text-align:center;background:#222;border-radius:7px;padding:5px 0}
-.st small{display:block;color:var(--muted);font-size:12px}
+.slides img{flex:0 0 100%;width:100%;height:100%;aspect-ratio:1;object-fit:contain;scroll-snap-align:center}
+.dl-g .none{aspect-ratio:auto;height:100%;min-height:240px;border-radius:0}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;pointer-events:none}
+.dots span{display:flex;gap:6px;padding:7px 9px;border-radius:999px;background:rgba(0,0,0,.6)}
+.dots i{width:7px;height:7px;border-radius:50%;background:#8a8a8f}
+.dots i.on{background:#fff}
+.nav{position:absolute;top:50%;margin-top:-22px;background:rgba(0,0,0,.68);color:#fff}
+.nav.prev{left:12px}.nav.next{right:12px}
+@media(hover:none){.nav{display:none}}
+.dl-b{flex:1;min-width:0;padding:30px 28px;overflow-y:auto;overscroll-behavior:contain}
+.cat{color:var(--muted);font-size:15px}
+.dl-b h2{margin:2px 44px 0 0;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.03em;overflow-wrap:anywhere}
+.dl-b .price{font-size:21px;margin-top:8px}
+.rows{list-style:none;margin:22px 0 0;padding:0}
+.rows li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.size{min-width:48px;font-weight:700;text-align:center;background:var(--tile2);border-radius:12px;padding:10px 8px;line-height:1.2}
+.st{font-size:15px;line-height:1.35}
+.st b{display:block;font-weight:600}
+.st small{display:block;color:var(--muted);font-size:14px}
 .st.avail b{color:var(--ok)}.st.res b{color:var(--warn)}.st.sold b{color:var(--muted)}
-.hint{color:var(--muted);font-size:13px;margin:14px 0 0}
-.hint a{color:var(--text)}
-.dl-b .price{font-size:26px;margin-top:8px}
+.hint{color:var(--muted);font-size:14px;margin:16px 0 0}
+.ask{margin-top:18px}
+.x{position:absolute;right:14px;top:14px;z-index:2;background:rgba(40,40,43,.92);color:#fff}
+.step{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.step button{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;border-radius:999px;background:none;padding:0 12px;color:var(--text);font-weight:600;font-size:15px;cursor:pointer}
+.step button:disabled{color:#6a6a6f;cursor:default}
+.step svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);background:var(--paper);color:var(--ink);font-size:15px;font-weight:600;border-radius:999px;padding:12px 20px;z-index:99}
 
-/* How to order */
-.how{border-top:1px solid var(--line);padding:40px 0 48px;background:radial-gradient(90% 70% at 0% 0%,rgba(222,29,75,.12),transparent 60%)}
-.how h2{margin:0;font-size:clamp(28px,5vw,44px);line-height:1}
-.how .intro{color:#cfcfcf;max-width:60ch;margin:10px 0 0}
-.how-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;margin-top:24px}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
-.steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 60px}
-.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-family:var(--display);font-style:italic;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
-.steps b{display:block;margin-bottom:2px}
-.steps span,.terms p{color:#cfcfcf;font-size:14px}
-.steps a,.terms a{color:var(--brand);font-weight:700}
-.terms{display:grid;gap:12px;align-content:start}
-.terms div{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.terms h3{margin:0 0 4px;font-size:15px}
-.terms p{margin:0}
-.terms .final{border-color:var(--brand)}
-.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.facts span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
-
-/* FAQ */
-.faq{border-top:1px solid var(--line);padding:40px 0 48px}
-.faq h2{margin:0;font-size:clamp(28px,5vw,44px);line-height:1}
-.faq-list{margin-top:20px;display:grid;gap:8px;max-width:820px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px}
-.faq details[open]{border-color:#3a3a3a}
-.faq summary{cursor:pointer;list-style:none;padding:14px 48px 14px 16px;font-weight:700;position:relative}
+/* How to order, FAQ, closing */
+.how,.faq{padding-top:clamp(72px,10vw,136px)}
+.intro{color:var(--soft);font-size:clamp(17px,1.8vw,20px);max-width:56ch;margin-top:14px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.facts span{background:var(--tile2);border-radius:999px;padding:8px 15px;font-size:15px;font-weight:600}
+.steps{list-style:none;margin:32px 0 0;padding:0;counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.steps li,.terms div{background:var(--tile);border-radius:24px;padding:24px}
+.steps li{counter-increment:s;grid-column:span 2}
+.steps li:nth-child(n+4){grid-column:span 3}
+.steps li::before{content:counter(s);display:block;font-size:44px;line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--brand);margin-bottom:18px}
+.steps b,.terms h3{display:block;font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.steps span,.terms p{color:var(--soft);font-size:16px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.terms .final{background:var(--paper);color:var(--ink)}
+.terms .final p{color:#3a3a3e}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px;align-items:start}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:16px 0;cursor:pointer;list-style:none;font-size:18px;line-height:1.35;font-weight:600;letter-spacing:-.015em}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--brand);font-size:22px;font-weight:800;transition:transform .2s}
-.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-.faq details p{margin:0;padding:0 16px 16px;color:#cfcfcf;font-size:14px}
-.faq a{color:var(--brand);font-weight:700}
-.x{position:absolute;right:10px;top:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:#111;font-weight:700;border-radius:999px;padding:10px 18px;z-index:99;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 5px 0 0;border:solid var(--muted);border-width:0 2.4px 2.4px 0;transform:rotate(45deg);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.faq details p{padding:0 32px 22px 0;color:var(--soft);font-size:16px;max-width:64ch}
+.end{margin-top:clamp(72px,10vw,136px);padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,8vw,104px);background:var(--brand);color:#fff}
+.end .big{font-size:clamp(40px,8vw,96px)}
+.end p{margin-top:14px;font-size:clamp(18px,2vw,21px)}
+.end p a{color:#fff;font-weight:600}
+.end .cta .btn{flex:0 1 auto}
+.end .ghost{background:#a80f34;color:#fff}
+.end :focus-visible{outline-color:#fff}
+footer{padding-top:24px;padding-bottom:calc(28px + env(safe-area-inset-bottom));color:var(--muted);font-size:14px}
+footer a{color:var(--soft)}
 
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:26px 0 calc(30px + env(safe-area-inset-bottom));text-align:center}
-footer a{color:var(--text)}
-
-@media (max-width:820px){
-  .hero-grid,.how-grid{grid-template-columns:1fr;gap:26px}
-  .dl{grid-template-columns:1fr;overflow-y:auto}
-  .dl-b{overflow:visible}
-  .slides img{aspect-ratio:1}
+@media(min-width:760px){
+  .bar{position:sticky;top:0;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+  .controls{top:60px;margin-top:20px}
+  main{scroll-margin-top:0}
+  .how,.faq{scroll-margin-top:0}
+  .arrows{display:flex}
+  .cta .btn{flex:0 1 auto;padding:12px 24px}
+  .pair{flex-direction:row}
+  .pair .tile{flex:1 1 0}
 }
-@media (max-width:520px){
-  .grid,.grid.gallery{grid-template-columns:1fr 1fr;gap:10px}
-  .cb{padding:10px}.cb h3{font-size:15px}
-  .bib span{letter-spacing:.06em}
-  dialog{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
-  .dl{max-height:92dvh}
-  .rows li{grid-template-columns:46px 1fr auto}
+@media(min-width:1000px){
+  .hero h1{font-size:clamp(88px,9.6vw,128px)}
+  .hero .top{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:end}
+  .lede{margin-top:0}
+  .tiles:has(.side .tile:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:999px){
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li:nth-child(n+4){grid-column:auto;display:grid;grid-template-columns:44px minmax(0,1fr)}
+  .steps li::before{grid-row:1/3;font-size:34px;margin:0}
+}
+@media(max-width:759px){
+  .bar a.go{display:none}
+  .more-l{display:flex}
+  .rail-head{margin-top:16px}
+  .grid,.grid.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+  .card .ph{border-radius:16px;margin-bottom:10px}
+  .card .nm,.card .price{font-size:16px}
+  input[type=search]{max-width:none;flex-basis:100%}
+  .terms,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+  dialog{width:100%;max-height:94dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+  dialog[open]{animation-name:sheet;animation-duration:.45s}
+  .dl{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .dl-g .slides{height:auto}
+  .dl-b{overflow:visible;padding:22px 20px 26px}
+  .dl-b h2{margin-right:0;font-size:28px}
+}
+@media(prefers-reduced-motion:no-preference){.rail,.slides{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="lanes" aria-hidden="true"><i class="streak"></i><i class="streak"></i><i class="streak"></i></div>
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="UVU Supply"><span class="bars"><i style="width:34px"></i><i style="width:24px"></i><i style="width:14px"></i></span><span><b>UVU</b><small>SUPPLY</small></span></a>
-    <div class="hero-grid">
-      <div>
-        <h1 class="disp">Gear that <em>keeps pace.</em></h1>
-        <p class="lede">Running gear for people who'd rather be running. This page is our live shelf: what's ready now, what's on the way, and what just went out the door. Prices are the same as on Carousell.</p>
-        <button class="gal" id="gal" hidden></button>
-        <p class="order" id="order" style="margin-top:18px"></p>
-        <div class="cta-row">
-          <a class="btn primary" id="dm" target="_blank" rel="noopener" hidden></a>
-          <a class="btn" href="#shop">Browse the shelf ↓</a>
-          <a class="btn" href="#how">How to order</a>
-          <a class="btn" href="#faq">FAQ</a>
-        </div>
-        <div class="bibs" id="bibs"></div>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top" aria-label="UVU Supply, back to top"><svg viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="4" rx="2"/><rect y="7" width="18" height="4" rx="2"/><rect y="14" width="11" height="4" rx="2"/></svg>UVU <span>Supply</span></a>
+  <a class="go" href="#shop">Shop</a>
+  <a class="go" href="#how">How to order</a>
+  <a class="go" href="#faq">FAQ</a>
+  <a class="btn white dm" target="_blank" rel="noopener" hidden>DM to order</a>
+</div></header>
+<section class="hero">
+  <div class="wrap top">
+    <h1 id="h1">Pick your kit.<em>Go run.</em></h1>
+    <div>
+      <p class="lede"><span id="live"></span>Choose your size, then DM us to order. We confirm before you pay.</p>
+      <div class="cta">
+        <button class="btn primary" id="go" hidden></button>
+        <button class="btn white" id="gal" hidden></button>
       </div>
-      <section class="feed" id="latest" hidden></section>
+      <p class="more-l"><a href="#how">How to order</a><a href="#faq">FAQ</a></p>
     </div>
   </div>
-</header>
-<button class="drop" id="drop" hidden></button>
+  <div id="picks" hidden>
+    <div class="wrap rail-head"><h2 id="rail-t">Ready now</h2><div class="arrows">
+      <button class="round" id="r-prev" aria-label="Scroll back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="round" id="r-next" aria-label="Scroll forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+<section class="wrap" aria-label="Ways to browse"><div class="tiles">
+  <button class="tile wall" id="wall" hidden></button>
+  <div class="side">
+    <div class="tile sizes" id="sizes" hidden></div>
+    <div class="pair">
+      <button class="tile" id="drop" hidden></button>
+      <button class="tile sold-t" id="latest" hidden></button>
+    </div>
+  </div>
+</div></section>
 <main id="shop">
   <div class="wrap shop-head">
-    <h2 class="disp" id="shop-title">The shelf</h2>
-    <input type="search" id="q" placeholder="Search items or sizes" aria-label="Search items or sizes">
+    <h2 class="big" id="shop-title">Shop the shelf.</h2>
+    <input type="search" id="q" placeholder="Search items or sizes" aria-label="Search items or sizes" autocomplete="off">
   </div>
-  <div class="controls"><div class="wrap">
-    <div class="scroller" id="stages"></div>
-    <div class="scroller" id="filters"></div>
-  </div></div>
+  <div class="controls">
+    <div class="wrap scroller" id="stages" role="group" aria-label="Stock"></div>
+    <div class="wrap scroller" id="filters" role="group" aria-label="Filters"></div>
+  </div>
   <div class="wrap">
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
   </div>
 </main>
 <section class="how" id="how"><div class="wrap">
-  <h2 class="disp">How to order</h2>
+  <h2 class="big">How to order.</h2>
   <p class="intro">All prices are in Philippine pesos (₱) and are the same as our Carousell prices. Shipping fee is not included in the item price.</p>
   <div class="facts"><span>GCash</span><span>Maya</span><span>Bank transfer</span><span>No COD</span><span>Meetups in Taft, Manila</span></div>
-  <div class="how-grid">
     <ol class="steps">
       <li><b>Pick your item and size.</b><span>Only sizes shown as Available can be ordered.</span></li>
       <li><b>Tap Order (ready stock) or Reserve (on the way).</b><span>We copy a ready message for you. Paste it in our Instagram DM <a class="ig" target="_blank" rel="noopener">@uvusupply</a> and send.</span></li>
@@ -266,11 +323,10 @@ footer a{color:var(--text)}
       <div><h3>Reservations for incoming stock</h3><p>Items marked "On the way" can be reserved with at least 50% payment. ETAs are estimates and can move. We will message you if your item's ETA changes. The rest is due when the item arrives, before shipping or at meetup.</p></div>
       <div class="final"><h3>All sales are final</h3><p>Please check your size carefully before ordering. Not sure about your size? DM us before paying and we'll help you check the fit. Items listed as "tights" are half tights (above the knee), unless the product name says otherwise.</p></div>
     </div>
-  </div>
 </div></section>
 <section class="faq" id="faq"><div class="wrap">
-  <h2 class="disp">Frequently Asked Questions</h2>
-  <div class="faq-list">
+  <h2 class="big">Questions, answered.</h2>
+  <div>
     <details><summary>How do I order?</summary><p>Pick your item and size on this site, then message us on Instagram DM <a class="ig" target="_blank" rel="noopener">@uvusupply</a>. We will confirm the item, size, and total first before you pay. Please do not pay before confirmation — sizes move fast.</p></details>
     <details><summary>Where can I see the price?</summary><p>Prices are shown per item on this site and are the same as our Carousell prices for <a href="https://www.carousell.ph/u/cessy.runs/" target="_blank" rel="noopener">@cessy.runs</a>. All prices are in Philippine pesos (₱). Shipping fee is not included in the item price.</p></details>
     <details><summary>What payment methods do you accept?</summary><p>We accept GCash, Maya, and bank transfer. We do not accept COD.</p></details>
@@ -285,29 +341,41 @@ footer a{color:var(--text)}
     <details><summary>I still have a question. How do I contact you?</summary><p>Message us on Instagram DM <a class="ig" target="_blank" rel="noopener">@uvusupply</a>. You can also find us on Carousell as <a href="https://www.carousell.ph/u/cessy.runs/" target="_blank" rel="noopener">@cessy.runs</a> — prices there are the same as on this site.</p></details>
   </div>
 </div></section>
-<footer><div class="wrap"><span id="updated"></span><span id="foot-ig"></span><br>Stock shown here comes straight from our inventory, so sizes are real.</div></footer>
-<dialog id="dlg" aria-label="Item details"></dialog>
-<script type="application/json" id="data">{"brand":"UVU Supply","howToOrder":"DM @uvusupply to order or reserve.","items":[{"category":"Singlet","images":["images\/606b9c14ad59bde2.jpg"],"name":"247 Logo Cutoff","pieces":[{"price":1500,"size":"L","stage":"onHand"}]},{"category":"Top","images":["images\/d4345fc2c350ddf8.jpg"],"name":"247 Logo Shirt","pieces":[{"price":1700,"size":"L","stage":"onHand"}]},{"category":"Top","images":["images\/af37666ab33e3b2b.jpg"],"name":"Bandit Shirt","pieces":[{"price":2200,"size":"S","stage":"onHand"},{"price":2200,"size":"S","stage":"onHand"}]},{"category":"Socks","images":["images\/a65d2f71c5a9bb22.jpg"],"name":"Black Performance Socks","pieces":[{"price":650,"size":"L\/XL","stage":"onHand"}]},{"category":"Shorts","images":["images\/273fc9ef27f70171.jpg"],"name":"Black split shorts","pieces":[{"price":2400,"size":"XL","stage":"onHand"}]},{"category":"Tights","images":["images\/ed98c87e7f5bc881.jpg"],"name":"Black tights v2","pieces":[{"price":2200,"size":"S","stage":"onHand"},{"price":2200,"size":"S","stage":"onHand"},{"price":2200,"size":"M","stage":"onHand"},{"price":2200,"size":"M","stage":"onHand"}]},{"category":"Tights","images":["images\/84b27571b5f6b22f.jpg"],"name":"Blue Seoul Tights V2","pieces":[{"price":2400,"size":"M","stage":"onHand"},{"price":2400,"size":"L","stage":"onHand"}]},{"category":"Socks","images":["images\/0612b55bc970a058.jpg","images\/758b3bd10294d209.jpg"],"name":"Blue socks","pieces":[{"price":650,"size":"S\/M","stage":"onHand"},{"price":650,"size":"S\/M","stage":"onHand"}]},{"category":"Shorts","images":["images\/2bb754052a85138b.jpg","images\/758b3bd10294d209.jpg"],"name":"Blue split shorts","pieces":[{"price":2200,"size":"M","stage":"onHand"}]},{"category":"Tights","images":["images\/29c4ec1535d60621.jpg","images\/0d3ba2bff569c0a1.jpg","images\/0b4e374cce01f0a6.jpg"],"name":"Blue tights v1","pieces":[{"price":2000,"size":"S","stage":"onHand"}]},{"category":"Tights","images":["images\/f1603b6d27ceb6a4.jpg"],"name":"Elite Tights - Black","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"}]},{"category":"Tights","images":["images\/4143a0f9163e72ec.jpg"],"name":"Elite Tights - Pink","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"M","stage":"onHand"},{"price":2400,"size":"M","stage":"onHand"}]},{"category":"Singlet","images":["images\/423382ecaa948ed6.jpg"],"name":"London Singlet","pieces":[{"price":1700,"size":"S","stage":"onHand"},{"price":1700,"size":"L","stage":"onHand"}]},{"category":"Socks","images":["images\/ce8638e051433a1d.jpg"],"name":"London Socks","pieces":[{"price":650,"size":"S\/M","stage":"onHand"}]},{"category":"Top","images":["images\/4cba50c753b2390c.jpg"],"name":"Minted Black Shirt","pieces":[{"price":1800,"size":"S","stage":"onHand"}]},{"category":"Socks","images":["images\/10523f18a60d904a.jpg","images\/eaf3a93349e2288b.jpg","images\/fc19e762dacadcfd.jpg"],"name":"Neon green socks","pieces":[{"price":750,"size":"S\/M","stage":"onHand"},{"price":750,"size":"S\/M","stage":"onHand"}]},{"category":"Tights","images":["images\/4473545a5cda112d.jpg"],"name":"Neon tights v2","pieces":[{"price":2200,"size":"L","stage":"onHand"}]},{"category":"Singlet","images":["images\/53f52ed9a391b993.jpg","images\/128734d5ff57f23b.jpg"],"name":"New white singlet","pieces":[{"price":1700,"size":"M","stage":"onHand"}]},{"category":"Tights","images":["images\/14fa6e4625f6aa1c.jpg","images\/d83e4b1c69cd3e9c.jpg","images\/34f066e292f1b5bd.jpg"],"name":"Red and yellow tights","pieces":[{"price":2400,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/65c723a83ce81c49.jpg"],"name":"Satisfy Monster Truck","pieces":[{"price":2700,"size":"S","stage":"onHand"}]},{"category":"Top","images":["images\/2cb1fd0f6b1a9588.jpg","images\/e6e992aac24ac987.jpg","images\/1bfbc549208e3703.jpg","images\/daceeb943f97874e.jpg","images\/6c0b761ce472aa99.jpg","images\/c9a50f2eb0bea669.jpg"],"name":"Satisfy x Oakley Shirt","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"M","stage":"onHand"},{"price":2400,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/21dc1a83fd3eceff.jpg"],"name":"Satisfy x Oakley x Dune","pieces":[{"price":2700,"size":"S","stage":"onHand"},{"price":2700,"size":"S","stage":"onHand"},{"price":2700,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/aa20a8de937719ce.jpg","images\/8feb8d97f7b47983.jpg"],"name":"Satisfy x Running Cult Member cutoff","pieces":[{"price":2500,"size":"S","stage":"onHand"}]},{"category":"Top","images":["images\/f1696958a8841851.jpg","images\/c3728fa3bd352044.jpg"],"name":"Satisfy x Running Cult Member Shirt White","pieces":[{"price":2700,"size":"S","stage":"onHand"}]},{"category":"Top","images":["images\/7590ab9d82b2a0c8.jpg"],"name":"Satisfy x Scorpion","pieces":[{"price":2700,"size":"S","stage":"onHand"},{"price":2700,"size":"M","stage":"onHand"}]},{"category":"Singlet","images":["images\/bffe079a442b2b00.jpg"],"name":"Seoul Singlet","pieces":[{"price":1700,"size":"S","stage":"onHand"}]},{"category":"Top","images":["images\/49f78af767d36da0.jpg"],"name":"Swirl running shirt","pieces":[{"price":1600,"size":"L","stage":"onHand"}]},{"category":"Top","images":["images\/8ecc722acade1454.jpg","images\/b6a6a3c5602147ac.jpg"],"name":"TClub shirt black","pieces":[{"price":1700,"size":"S","stage":"onHand"}]},{"category":"Top","images":["images\/7bf511eb00826402.jpg","images\/86c42fc141d673c1.jpg"],"name":"TClub Shirt Grey","pieces":[{"price":1700,"size":"S","stage":"onHand"}]},{"category":"Tights","images":["images\/ec40f25ba9275fc9.jpg"],"name":"Teal tights v2","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/1f06ece49f9d56fd.jpg","images\/8b7d44f694d0b56e.jpg","images\/c328aac33a3e61e6.jpg"],"name":"Tokyo LS","pieces":[{"price":2200,"size":"S","stage":"onHand"}]},{"category":"Singlet","images":["images\/54c0f342fef94e4a.jpg","images\/1bda7a1609cbd722.jpg"],"name":"UVU Beautiful Suffering","pieces":[{"price":1600,"size":"L","stage":"onHand"}]},{"category":"Singlet","images":["images\/3c23837e12cd44d0.jpg","images\/434e3074748c9251.jpg"],"name":"UVU Chicago Singlet","pieces":[{"price":1700,"size":"S","stage":"onHand"},{"price":1700,"size":"M","stage":"onHand"}]},{"category":"Tights","images":["images\/da129c8cd2c81222.jpg"],"name":"UVU Grey Halftights","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"L","stage":"onHand"}]},{"category":"Tights","images":["images\/f3070cf64375a68f.jpg"],"name":"UVU halftights - White","pieces":[{"price":2600,"size":"S","stage":"onHand"},{"price":2600,"size":"S","stage":"onHand"},{"price":2600,"size":"M","stage":"onHand"},{"price":2600,"size":"L","stage":"onHand"}]},{"category":"Tights","images":["images\/ff23f6b23c2f2d0e.jpg"],"name":"UVU halftights v2 Black Red","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"XL","stage":"onHand"},{"price":2400,"size":"XL","stage":"onHand"},{"price":2400,"size":"M","stage":"inTransit"},{"price":2400,"size":"M","stage":"inTransit"}]},{"category":"Top","images":["images\/4e88fb337994e469.jpg"],"name":"UVU logo cutoff - Blue","pieces":[{"price":1700,"size":"M","stage":"onHand"}]},{"category":"Socks","images":["images\/c8892e4c67084b58.jpg"],"name":"UVU R. Socks - Black Grey","pieces":[{"price":750,"size":"S\/M","stage":"onHand"}]},{"category":"Socks","images":["images\/275d4ecdba0cf6a0.jpg"],"name":"UVU R. Socks - Black Red","pieces":[{"price":750,"size":"S\/M","stage":"onHand"},{"price":750,"size":"S\/M","stage":"onHand"},{"price":750,"size":"S\/M","stage":"onHand"}]},{"category":"Socks","images":["images\/19ee4a25f5e62b52.jpg"],"name":"UVU R. Socks - White Grey","pieces":[{"price":750,"size":"S\/M","stage":"onHand"},{"price":750,"size":"S\/M","stage":"onHand"}]},{"category":"Top","images":["images\/343cfb4a0a59d3e1.jpg"],"name":"UVU Reverie Shirt","pieces":[{"price":1600,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/4969142a021bb097.jpg","images\/6f3e5cae1a19820d.jpg"],"name":"UVU Tokyo Cutoff","pieces":[{"price":1600,"size":"L","stage":"onHand"}]},{"category":"Singlet","images":["images\/3e327c5edf92031b.jpg"],"name":"UVU Tokyo Singlet","pieces":[{"price":1700,"size":"S","stage":"onHand"},{"price":1700,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/8b2328cb686a6776.jpg"],"name":"UVU Wyoming Cutoff Beige","pieces":[{"price":1700,"size":"S","stage":"onHand"}]},{"category":"Socks","images":["images\/1fdecd3fc036254f.jpg"],"name":"White Performance Socks","pieces":[{"price":650,"size":"L\/XL","stage":"onHand"},{"price":650,"size":"L\/XL","stage":"onHand"},{"price":650,"size":"L\/XL","stage":"onHand"}]},{"category":"Top","images":["images\/19908bf627c5654d.jpg","images\/6e2cebe3bf6782f7.jpg"],"name":"White Running Equipment","pieces":[{"price":2700,"size":"S","stage":"onHand"}]},{"category":"Shorts","images":["images\/a732207e33b4e0e1.jpg","images\/4d0ce2c58825316d.jpg","images\/538e7e57bad4ed1d.jpg","images\/89e5bc69fdf182cd.jpg","images\/23c222ce00311287.jpg"],"name":"Light grey red split shorts","pieces":[{"eta":"2027-01-07T02:03:00Z","price":2600,"size":"S","stage":"ordered"},{"eta":"2027-01-07T02:03:00Z","price":2600,"size":"M","stage":"ordered"},{"eta":"2027-01-07T02:03:00Z","price":2600,"size":"L","stage":"ordered"},{"eta":"2027-01-07T02:03:00Z","price":2600,"size":"L","stage":"ordered"}]},{"category":"Singlet","images":["images\/bbe975150df1b86b.jpg","images\/842642bacc81f4c8.jpg","images\/5b31bff0e2b1b72e.jpg"],"name":"Berlin singlet","pieces":[]},{"category":"Other","images":["images\/b178105daf080df3.jpg","images\/57c8f919837c5be0.jpg"],"name":"Black cap uvu","pieces":[]},{"category":"Tights","images":["images\/bfbe0e0bad8bb44f.jpg","images\/7c3c71eecec8e3ad.jpg","images\/fb7ed45228aa282b.jpg","images\/f544f91c0d8cdea3.jpg","images\/edc4aa9dcfe6ed12.jpg","images\/6ae034b8c4d9a7ea.jpg"],"name":"Black tights v1","pieces":[]},{"category":"Other","images":["images\/dcf79bbbc9ff3f6c.jpg"],"name":"Black with white highlights jogging pants","pieces":[]},{"category":"Other","images":["images\/0adaf40572696fd1.jpg","images\/332c547fe8e6651d.jpg"],"name":"Blue cap UVU","pieces":[]},{"category":"Shorts","images":["images\/1725a431c08926de.jpg","images\/ab89e8b6635a2a7f.jpg","images\/76913035459e5b64.jpg","images\/3746c301a014a87d.jpg"],"name":"Charcoal Split Shorts","pieces":[]},{"category":"Socks","images":["images\/ed399794ba65b6a2.jpg"],"name":"Elite socks","pieces":[]},{"category":"Socks","images":["images\/2c4fcdfd0c89795a.jpg"],"name":"Elite socks - Black logo","pieces":[]},{"category":"Tights","images":["images\/d4841308e8c00b78.jpg","images\/51a7676b67be89fe.jpg","images\/89ef73aa1fcf0888.jpg","images\/c9c8cebcb0bfeaec.jpg","images\/240c970dad7eae1e.jpg"],"name":"Grey Patterned Half Tights","pieces":[]},{"category":"Shorts","images":["images\/104a02621c501c38.jpg"],"name":"Grey split shorts","pieces":[]},{"category":"Tights","images":["images\/60989cab83164ed9.jpg"],"name":"Grey tights v1","pieces":[]},{"category":"Tights","images":["images\/6ce2be78376228c0.jpg","images\/128734d5ff57f23b.jpg"],"name":"London tights v2","pieces":[]},{"category":"Singlet","images":["images\/b6c04db8fc5d8387.jpg"],"name":"New black singlet","pieces":[]},{"category":"Other","images":["images\/50dc700b50097330.jpg"],"name":"OG Windbreaker","pieces":[]},{"category":"Singlet","images":["images\/b07a89cdfc0737a0.jpg"],"name":"Paris running singlet","pieces":[]},{"category":"Socks","images":["images\/4c53caabb5839b4b.jpg","images\/d83e4b1c69cd3e9c.jpg","images\/34f066e292f1b5bd.jpg"],"name":"Red Swirl Socks","pieces":[]},{"category":"Top","images":["images\/93ebfcb5b29c22d6.jpg"],"name":"Satisfy Blue Eagle","pieces":[]},{"category":"Singlet","images":["images\/b5603482da6a0560.jpg"],"name":"Satisfy SpaceO Singlet","pieces":[]},{"category":"Socks","images":["images\/7951dac0cc5f327b.jpg"],"name":"Training socks pink","pieces":[]},{"category":"Top","images":["images\/6acee99f160aae3c.jpg","images\/a5da0659ec706039.jpg","images\/c6507b1306b6d63f.jpg"],"name":"UVU black LS","pieces":[]},{"category":"Top","images":["images\/4a468bd81ddf1bcd.jpg"],"name":"UVU black shirt sleeves logo","pieces":[]},{"category":"Top","images":["images\/6bd8086871a2f05c.jpg"],"name":"UVU logo cutoff","pieces":[]},{"category":"Other","images":["images\/b69ef20862f4db45.jpg","images\/58bcee05b3c6a813.jpg"],"name":"UVU purple gloves","pieces":[]},{"category":"Top","images":["images\/f92afaa15e2dc688.jpg"],"name":"UVU text cutoff shirt","pieces":[]},{"category":"Shorts","images":["images\/29606eae9f33ccd7.jpg"],"name":"UVU training shorts light grey","pieces":[]},{"category":"Top","images":["images\/8dda3f103851a849.jpg"],"name":"UVU Wyoming Cutoff Blue","pieces":[]}],"latest":[{"date":"2026-12-29T06:01:57Z","image":"images\/2cb1fd0f6b1a9588.jpg","name":"Satisfy x Oakley Shirt","size":"L"},{"date":"2026-12-29T06:01:57Z","image":"images\/6bd8086871a2f05c.jpg","name":"UVU logo cutoff","size":"M"},{"date":"2026-12-29T06:01:57Z","image":"images\/c8892e4c67084b58.jpg","name":"UVU R. Socks - Black Grey","size":"S\/M"}],"sold":[{"category":"Top","image":"images\/2cb1fd0f6b1a9588.jpg","name":"Satisfy x Oakley Shirt","pieces":[{"date":"2026-12-29T06:32:34Z","size":"L","soldTo":"do•••ah"},{"date":"2026-12-19T02:16:31Z","size":"S","soldTo":"l•••_"},{"date":"2026-12-12T02:40:38Z","size":"M","soldTo":"go•••a0"},{"date":"2026-11-18T08:43:05Z","size":"L","soldTo":"th•••29"},{"date":"2026-11-10T03:51:29Z","size":"M","soldTo":"cu•••co"},{"date":"2026-11-09T14:19:37Z","size":"L","soldTo":"ju•••ay"},{"date":"2026-10-29T11:44:02Z","size":"S","soldTo":"to•••zy"}]},{"category":"Top","image":"images\/6bd8086871a2f05c.jpg","name":"UVU logo cutoff","pieces":[{"date":"2026-12-29T06:32:34Z","size":"M","soldTo":"do•••ah"},{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"}]},{"category":"Socks","image":"images\/c8892e4c67084b58.jpg","name":"UVU R. Socks - Black Grey","pieces":[{"date":"2026-12-29T06:32:34Z","size":"S\/M","soldTo":"do•••ah"}]},{"category":"Tights","image":"images\/ed98c87e7f5bc881.jpg","name":"Black tights v2","pieces":[{"date":"2026-12-29T04:17:51Z","size":"L","soldTo":"Od•••ao"},{"date":"2026-12-29T04:17:51Z","size":"M","soldTo":"Od•••ao"},{"date":"2026-12-20T12:02:33Z","size":"L","soldTo":"Ad•••is"},{"date":"2026-12-08T13:49:26Z","size":"M","soldTo":"do•••ah"},{"date":"2026-12-07T04:08:29Z","size":"M","soldTo":"mi•••ez"},{"date":"2026-12-06T07:10:32Z","size":"M","soldTo":"co•••on"},{"date":"2026-12-04T07:09:17Z","size":"S","soldTo":"pe•••he"},{"date":"2026-11-25T02:45:45Z","size":"M","soldTo":"wi•••al"},{"date":"2026-11-14T16:37:41Z","size":"S","soldTo":"co•••to"},{"date":"2026-11-13T16:46:52Z","size":"M","soldTo":"k•••s"},{"date":"2026-11-13T14:09:24Z","size":"S","soldTo":"mi•••on"},{"date":"2026-11-12T10:16:41Z","size":"XL","soldTo":"ig•••ie"},{"date":"2026-10-22T15:17:33Z","size":"L","soldTo":"fr•••ae"},{"date":"2026-10-22T08:55:36Z","size":"M","soldTo":"km•••12"},{"date":"2026-10-22T08:14:24Z","size":"M","soldTo":"js•••as"},{"date":"2026-10-22T08:03:18Z","size":"L","soldTo":"ju•••ay"},{"date":"2026-10-13T18:38:39Z","size":"L","soldTo":"ad•••da"},{"date":"2026-10-13T18:02:57Z","size":"S","soldTo":"a•••n"},{"date":"2026-10-13T18:02:57Z","size":"M","soldTo":"pi•••17"},{"date":"2026-10-13T18:02:57Z","size":"L","soldTo":"th•••ky"},{"date":"2026-10-13T18:02:57Z","size":"M","soldTo":"bi•••l7"}]},{"category":"Socks","image":"images\/2c4fcdfd0c89795a.jpg","name":"Elite socks - Black logo","pieces":[{"date":"2026-12-29T04:17:51Z","size":"S\/M","soldTo":"Od•••ao"},{"date":"2026-12-24T12:51:24Z","size":"S\/M","soldTo":"Me•••lo"}]},{"category":"Socks","image":"images\/ce8638e051433a1d.jpg","name":"London Socks","pieces":[{"date":"2026-12-29T04:17:51Z","size":"L\/XL","soldTo":"Od•••ao"},{"date":"2026-12-09T19:29:36Z","size":"S\/M","soldTo":"do•••ah"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-10-22T08:03:18Z","size":"S","soldTo":"ju•••ay"},{"date":"2026-10-19T12:25:40Z","size":"S","soldTo":"un•••ne"},{"date":"2026-10-13T18:29:55Z","size":"L\/XL","soldTo":"ad•••da"}]},{"category":"Socks","image":"images\/10523f18a60d904a.jpg","name":"Neon green socks","pieces":[{"date":"2026-12-29T04:17:51Z","size":"L\/XL","soldTo":"Od•••ao"}]},{"category":"Socks","image":"images\/1fdecd3fc036254f.jpg","name":"White Performance Socks","pieces":[{"date":"2026-12-29T04:17:51Z","size":"L\/XL","soldTo":"Od•••ao"},{"date":"2026-12-23T11:45:36Z","size":"S\/M","soldTo":"do•••ah"},{"date":"2026-12-23T11:19:37Z","size":"S\/M","soldTo":"F•••s"},{"date":"2026-11-27T12:46:07Z","size":"S\/M","soldTo":"fa•••co"},{"date":"2026-11-24T14:42:01Z","size":"S\/M","soldTo":"k•••o"},{"date":"2026-11-13T23:06:48Z","size":"S\/M","soldTo":"k•••o"},{"date":"2026-11-01T11:36:02Z","size":"S\/M","soldTo":"d•••1"},{"date":"2026-10-22T15:17:33Z","size":"S\/M","soldTo":"fr•••ae"},{"date":"2026-10-13T18:02:57Z","size":"S\/M","soldTo":"k•••e"},{"date":"2026-10-13T18:02:57Z","size":"S\/M","soldTo":"k•••e"}]},{"category":"Socks","image":"images\/a65d2f71c5a9bb22.jpg","name":"Black Performance Socks","pieces":[{"date":"2026-12-29T02:32:11Z","size":"L\/XL","soldTo":"St•••ab"},{"date":"2026-12-10T15:14:08Z","size":"S\/M","soldTo":"ep•••il"},{"date":"2026-10-28T11:27:00Z","size":"S","soldTo":"k•••e"},{"date":"2026-10-24T16:56:00Z","size":"S","soldTo":"pi•••17"},{"date":"2026-10-22T04:09:51Z","size":"S","soldTo":"pi•••17"}]},{"category":"Tights","image":"images\/f1603b6d27ceb6a4.jpg","name":"Elite Tights - Black","pieces":[{"date":"2026-12-29T02:32:11Z","size":"L","soldTo":"St•••ab"},{"date":"2026-12-27T10:06:32Z","size":"M","soldTo":"da•••nj"},{"date":"2026-12-23T11:19:37Z","size":"M","soldTo":"F•••s"},{"date":"2026-12-08T13:49:21Z","size":"L","soldTo":"fr•••ae"},{"date":"2026-11-27T06:58:28Z","size":"S","soldTo":"ep•••il"},{"date":"2026-11-27T06:58:12Z","size":"M","soldTo":"ri•••ll"},{"date":"2026-11-23T08:33:25Z","size":"M","soldTo":"ge•••ao"},{"date":"2026-11-22T23:08:15Z","size":"S","soldTo":"ra•••ez"}]},{"category":"Tights","image":"images\/f3070cf64375a68f.jpg","name":"UVU halftights - White","pieces":[{"date":"2026-12-28T05:28:29Z","size":"S","soldTo":"J•••T"},{"date":"2026-12-11T07:43:49Z","size":"S","soldTo":"to•••zy"}]},{"category":"Tights","image":"images\/6ce2be78376228c0.jpg","name":"London tights v2","pieces":[{"date":"2026-12-28T03:20:16Z","size":"M","soldTo":"br•••85"},{"date":"2026-11-01T15:22:38Z","size":"S","soldTo":"un•••ne"},{"date":"2026-10-26T16:59:01Z","size":"L","soldTo":"de•••en"}]},{"category":"Shorts","image":"images\/104a02621c501c38.jpg","name":"Grey split shorts","pieces":[{"date":"2026-12-27T04:52:55Z","size":"M","soldTo":"F•••z"},{"date":"2026-10-30T06:17:17Z","size":"L","soldTo":"jo•••ez"}]},{"category":"Singlet","image":"images\/53f52ed9a391b993.jpg","name":"New white singlet","pieces":[{"date":"2026-12-27T04:52:55Z","size":"S","soldTo":"F•••z"},{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-12-09T19:29:36Z","size":"M","soldTo":"do•••ah"},{"date":"2026-11-24T14:42:01Z","size":"M","soldTo":"k•••o"},{"date":"2026-10-22T04:43:30Z","size":"L","soldTo":"po•••el"}]},{"category":"Shorts","image":"images\/2bb754052a85138b.jpg","name":"Blue split shorts","pieces":[{"date":"2026-12-26T14:13:44Z","size":"S","soldTo":"F•••z"},{"date":"2026-12-08T19:33:06Z","size":"M","soldTo":"fr•••53"},{"date":"2026-11-17T04:31:49Z","size":"L","soldTo":"po•••el"},{"date":"2026-11-13T23:06:48Z","size":"L","soldTo":"k•••o"},{"date":"2026-10-29T10:46:08Z","size":"M","soldTo":"si•••ed"},{"date":"2026-10-20T09:57:28Z","size":"XL","soldTo":"jo•••ez"},{"date":"2026-10-19T09:39:48Z","size":"L","soldTo":"ad•••da"}]},{"category":"Singlet","image":"images\/b6c04db8fc5d8387.jpg","name":"New black singlet","pieces":[{"date":"2026-12-26T14:13:44Z","size":"S","soldTo":"F•••z"},{"date":"2026-12-23T11:19:37Z","size":"M","soldTo":"F•••s"},{"date":"2026-12-14T10:24:36Z","size":"S","soldTo":"go•••a0"},{"date":"2026-12-06T07:10:47Z","size":"M","soldTo":"mi•••ez"},{"date":"2026-11-16T08:35:21Z","size":"L","soldTo":"th•••sh"},{"date":"2026-11-14T15:12:14Z","size":"S","soldTo":"ar•••qu"}]},{"category":"Shorts","image":"images\/273fc9ef27f70171.jpg","name":"Black split shorts","pieces":[{"date":"2026-12-24T12:51:24Z","size":"M","soldTo":"Me•••lo"},{"date":"2026-12-14T02:36:05Z","size":"M","soldTo":"h•••s"},{"date":"2026-11-27T06:58:22Z","size":"S","soldTo":"ep•••il"},{"date":"2026-10-24T16:55:45Z","size":"L","soldTo":"ri•••ll"},{"date":"2026-10-20T09:57:28Z","size":"XL","soldTo":"jo•••ez"},{"date":"2026-10-13T18:02:57Z","size":"M","soldTo":"da•••nj"}]},{"category":"Top","image":"images\/6acee99f160aae3c.jpg","name":"UVU black LS","pieces":[{"date":"2026-12-24T12:51:24Z","size":"S","soldTo":"Me•••lo"}]},{"category":"Top","image":"images\/4e88fb337994e469.jpg","name":"UVU logo cutoff - Blue","pieces":[{"date":"2026-12-24T12:51:24Z","size":"S","soldTo":"Me•••lo"}]},{"category":"Socks","image":"images\/19ee4a25f5e62b52.jpg","name":"UVU R. Socks - White Grey","pieces":[{"date":"2026-12-24T12:51:24Z","size":"S\/M","soldTo":"Me•••lo"},{"date":"2026-12-19T17:41:50Z","size":"S\/M","soldTo":"do•••ah"},{"date":"2026-12-19T02:19:17Z","size":"S\/M","soldTo":"ju•••ay"},{"date":"2026-12-19T02:19:17Z","size":"S\/M","soldTo":"ju•••ay"},{"date":"2026-12-19T02:19:17Z","size":"S\/M","soldTo":"ju•••ay"},{"date":"2026-12-08T14:14:20Z","size":"S\/M","soldTo":"ca•••vo"}]},{"category":"Other","image":"images\/0adaf40572696fd1.jpg","name":"Blue cap UVU","pieces":[{"date":"2026-12-23T11:45:36Z","size":"M","soldTo":"do•••ah"}]},{"category":"Singlet","image":"images\/b5603482da6a0560.jpg","name":"Satisfy SpaceO Singlet","pieces":[{"date":"2026-12-23T11:45:36Z","size":"M","soldTo":"do•••ah"}]},{"category":"Tights","image":"images\/da129c8cd2c81222.jpg","name":"UVU Grey Halftights","pieces":[{"date":"2026-12-23T11:45:36Z","size":"M","soldTo":"do•••ah"}]},{"category":"Socks","image":"images\/ed399794ba65b6a2.jpg","name":"Elite socks","pieces":[{"date":"2026-12-23T11:19:37Z","size":"L","soldTo":"F•••s"},{"date":"2026-12-10T15:14:08Z","size":"S\/M","soldTo":"ep•••il"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-11-09T14:19:37Z","size":"S","soldTo":"ju•••ay"}]},{"category":"Socks","image":"images\/4c53caabb5839b4b.jpg","name":"Red Swirl Socks","pieces":[{"date":"2026-12-23T11:19:37Z","size":"L\/XL","soldTo":"F•••s"},{"date":"2026-11-14T16:37:45Z","size":"S\/M","soldTo":"co•••to"}]},{"category":"Top","image":"images\/aa20a8de937719ce.jpg","name":"Satisfy x Running Cult Member cutoff","pieces":[{"date":"2026-12-22T08:32:21Z","size":"S","soldTo":"ep•••il"},{"date":"2026-12-14T04:50:10Z","size":"M","soldTo":"ad•••da"},{"date":"2026-11-27T12:47:29Z","size":"M","soldTo":"un•••ne"}]},{"category":"Top","image":"images\/f1696958a8841851.jpg","name":"Satisfy x Running Cult Member Shirt White","pieces":[{"date":"2026-12-22T08:32:21Z","size":"S","soldTo":"ep•••il"}]},{"category":"Singlet","image":"images\/bbe975150df1b86b.jpg","name":"Berlin singlet","pieces":[{"date":"2026-12-21T00:44:45Z","size":"XL","soldTo":"Ad•••is"}]},{"category":"Top","image":"images\/8ecc722acade1454.jpg","name":"TClub shirt black","pieces":[{"date":"2026-12-19T17:41:50Z","size":"S","soldTo":"do•••ah"},{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-10-29T10:46:08Z","size":"S","soldTo":"si•••ed"}]},{"category":"Top","image":"images\/8dda3f103851a849.jpg","name":"UVU Wyoming Cutoff Blue","pieces":[{"date":"2026-12-19T17:41:50Z","size":"M","soldTo":"do•••ah"}]},{"category":"Singlet","image":"images\/54c0f342fef94e4a.jpg","name":"UVU Beautiful Suffering","pieces":[{"date":"2026-12-12T03:56:40Z","size":"M","soldTo":"ep•••il"}]},{"category":"Top","image":"images\/4969142a021bb097.jpg","name":"UVU Tokyo Cutoff","pieces":[{"date":"2026-12-12T03:56:40Z","size":"M","soldTo":"ep•••il"}]},{"category":"Top","image":"images\/af37666ab33e3b2b.jpg","name":"Bandit Shirt","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-12-08T14:14:04Z","size":"S","soldTo":"ra•••ez"},{"date":"2026-11-22T02:08:46Z","size":"S","soldTo":"co•••to"},{"date":"2026-11-14T15:11:20Z","size":"S","soldTo":"co•••to"}]},{"category":"Other","image":"images\/50dc700b50097330.jpg","name":"OG Windbreaker","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-11-18T08:43:11Z","size":"M","soldTo":"k•••o"}]},{"category":"Top","image":"images\/21dc1a83fd3eceff.jpg","name":"Satisfy x Oakley x Dune","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-12-04T08:40:33Z","size":"M","soldTo":"qu•••zz"}]},{"category":"Top","image":"images\/4a468bd81ddf1bcd.jpg","name":"UVU black shirt sleeves logo","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"}]},{"category":"Tights","image":"images\/ff23f6b23c2f2d0e.jpg","name":"UVU halftights v2 Black Red","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-12-08T14:14:00Z","size":"S","soldTo":"ra•••ez"}]},{"category":"Shorts","image":"images\/29606eae9f33ccd7.jpg","name":"UVU training shorts light grey","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"}]},{"category":"Tights","image":"images\/ec40f25ba9275fc9.jpg","name":"Teal tights v2","pieces":[{"date":"2026-12-09T19:29:36Z","size":"M","soldTo":"do•••ah"},{"date":"2026-11-19T06:41:58Z","size":"S","soldTo":"ga•••an"},{"date":"2026-10-19T09:40:14Z","size":"XL","soldTo":"f•••e"},{"date":"2026-10-19T09:39:48Z","size":"L","soldTo":"ad•••da"},{"date":"2026-10-13T18:37:21Z","size":"S","soldTo":"co•••to"}]},{"category":"Socks","image":"images\/275d4ecdba0cf6a0.jpg","name":"UVU R. Socks - Black Red","pieces":[{"date":"2026-12-08T14:14:20Z","size":"S\/M","soldTo":"ca•••vo"}]},{"category":"Socks","image":"images\/0612b55bc970a058.jpg","name":"Blue socks","pieces":[{"date":"2026-12-07T04:08:29Z","size":"S","soldTo":"mi•••ez"},{"date":"2026-10-28T11:27:00Z","size":"S","soldTo":"k•••e"},{"date":"2026-10-24T17:32:22Z","size":"S","soldTo":"ad•••da"}]},{"category":"Top","image":"images\/93ebfcb5b29c22d6.jpg","name":"Satisfy Blue Eagle","pieces":[{"date":"2026-11-27T12:47:36Z","size":"M","soldTo":"un•••ne"}]},{"category":"Singlet","image":"images\/bffe079a442b2b00.jpg","name":"Seoul Singlet","pieces":[{"date":"2026-11-27T12:46:38Z","size":"L","soldTo":"fa•••co"},{"date":"2026-11-25T02:45:41Z","size":"M","soldTo":"wi•••al"},{"date":"2026-11-13T23:06:48Z","size":"L","soldTo":"k•••o"},{"date":"2026-10-30T06:17:31Z","size":"L","soldTo":"wh•••ao"},{"date":"2026-10-22T04:43:34Z","size":"L","soldTo":"po•••el"}]},{"category":"Tights","image":"images\/4143a0f9163e72ec.jpg","name":"Elite Tights - Pink","pieces":[{"date":"2026-11-24T14:35:59Z","size":"M","soldTo":"mi•••on"},{"date":"2026-11-23T03:32:34Z","size":"S","soldTo":"da•••ey"}]},{"category":"Top","image":"images\/7bf511eb00826402.jpg","name":"TClub Shirt Grey","pieces":[{"date":"2026-11-24T14:35:59Z","size":"S","soldTo":"mi•••on"}]},{"category":"Other","image":"images\/b69ef20862f4db45.jpg","name":"UVU purple gloves","pieces":[{"date":"2026-11-13T23:06:48Z","size":"M","soldTo":"k•••o"},{"date":"2026-11-11T04:07:13Z","size":"M","soldTo":"po•••el"},{"date":"2026-10-20T09:57:22Z","size":"M","soldTo":"ad•••da"}]},{"category":"Tights","image":"images\/29c4ec1535d60621.jpg","name":"Blue tights v1","pieces":[{"date":"2026-11-12T08:17:09Z","size":"L","soldTo":"ga•••an"},{"date":"2026-10-26T16:59:01Z","size":"M","soldTo":"de•••en"}]},{"category":"Singlet","image":"images\/423382ecaa948ed6.jpg","name":"London Singlet","pieces":[{"date":"2026-11-01T15:22:54Z","size":"M","soldTo":"un•••ne"},{"date":"2026-10-22T08:03:18Z","size":"L","soldTo":"ju•••ay"}]},{"category":"Other","image":"images\/dcf79bbbc9ff3f6c.jpg","name":"Black with white highlights jogging pants","pieces":[{"date":"2026-10-22T04:43:40Z","size":"XL","soldTo":"po•••el"}]},{"category":"Top","image":"images\/f92afaa15e2dc688.jpg","name":"UVU text cutoff shirt","pieces":[{"date":"2026-10-22T04:43:26Z","size":"XL","soldTo":"po•••el"}]},{"category":"Tights","image":"images\/14fa6e4625f6aa1c.jpg","name":"Red and yellow tights","pieces":[{"date":"2026-10-22T04:43:21Z","size":"XL","soldTo":"po•••el"}]},{"category":"Other","image":"images\/b178105daf080df3.jpg","name":"Black cap uvu","pieces":[{"date":"2026-10-19T09:39:42Z","size":"L","soldTo":"ad•••da"}]},{"category":"Tights","image":"images\/60989cab83164ed9.jpg","name":"Grey tights v1","pieces":[{"date":"2026-10-14T06:17:25Z","size":"L","soldTo":"co•••ly"}]},{"category":"Singlet","image":"images\/b07a89cdfc0737a0.jpg","name":"Paris running singlet","pieces":[{"date":"2026-10-13T18:34:41Z","size":"S","soldTo":"co•••to"},{"date":"2026-10-13T18:30:39Z","size":"XL","soldTo":"po•••el"}]}],"updated":"2027-01-01T04:24:00Z"}</script>
+<section class="end wrap">
+  <h2 class="big">Found your size?</h2>
+  <p id="order"></p>
+  <div class="cta"><a class="btn white dm" id="dm" target="_blank" rel="noopener" hidden></a><a class="btn ghost" href="#shop">Back to the shop</a></div>
+</section>
+<footer class="wrap"><span id="updated"></span><span id="foot-ig"></span><br>Stock shown here comes straight from our inventory, so sizes are real.</footer>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<script type="application/json" id="data">{"brand":"UVU Supply","howToOrder":"DM @uvusupply to order or reserve.","items":[{"category":"Singlet","images":["images\/606b9c14ad59bde2.jpg"],"name":"247 Logo Cutoff","pieces":[{"price":1500,"size":"L","stage":"onHand"}]},{"category":"Top","images":["images\/d4345fc2c350ddf8.jpg"],"name":"247 Logo Shirt","pieces":[{"price":1700,"size":"L","stage":"onHand"}]},{"category":"Top","images":["images\/af37666ab33e3b2b.jpg"],"name":"Bandit Shirt","pieces":[{"price":2200,"size":"S","stage":"onHand"},{"price":2200,"size":"S","stage":"onHand"}]},{"category":"Socks","images":["images\/a65d2f71c5a9bb22.jpg"],"name":"Black Performance Socks","pieces":[{"price":650,"size":"L\/XL","stage":"onHand"}]},{"category":"Shorts","images":["images\/273fc9ef27f70171.jpg"],"name":"Black split shorts","pieces":[{"price":2400,"size":"XL","stage":"onHand"}]},{"category":"Tights","images":["images\/ed98c87e7f5bc881.jpg"],"name":"Black tights v2","pieces":[{"price":2200,"size":"S","stage":"onHand"},{"price":2200,"size":"S","stage":"onHand"},{"price":2200,"size":"M","stage":"onHand"},{"price":2200,"size":"M","stage":"onHand"}]},{"category":"Tights","images":["images\/84b27571b5f6b22f.jpg"],"name":"Blue Seoul Tights V2","pieces":[{"price":2400,"size":"M","stage":"onHand"},{"price":2400,"size":"L","stage":"onHand"}]},{"category":"Socks","images":["images\/0612b55bc970a058.jpg","images\/758b3bd10294d209.jpg"],"name":"Blue socks","pieces":[{"price":650,"size":"S\/M","stage":"onHand"},{"price":650,"size":"S\/M","stage":"onHand"}]},{"category":"Shorts","images":["images\/2bb754052a85138b.jpg","images\/758b3bd10294d209.jpg"],"name":"Blue split shorts","pieces":[{"price":2200,"size":"M","stage":"onHand"}]},{"category":"Tights","images":["images\/29c4ec1535d60621.jpg","images\/0d3ba2bff569c0a1.jpg","images\/025866f578c16b8c.jpg"],"name":"Blue tights v1","pieces":[{"price":2000,"size":"S","stage":"onHand"}]},{"category":"Tights","images":["images\/f1603b6d27ceb6a4.jpg"],"name":"Elite Tights - Black","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"}]},{"category":"Tights","images":["images\/4143a0f9163e72ec.jpg"],"name":"Elite Tights - Pink","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"M","stage":"onHand"},{"price":2400,"size":"M","stage":"onHand"}]},{"category":"Singlet","images":["images\/423382ecaa948ed6.jpg"],"name":"London Singlet","pieces":[{"price":1700,"size":"S","stage":"onHand"},{"price":1700,"size":"L","stage":"onHand"}]},{"category":"Socks","images":["images\/ce8638e051433a1d.jpg"],"name":"London Socks","pieces":[{"price":650,"size":"S\/M","stage":"onHand"}]},{"category":"Top","images":["images\/4cba50c753b2390c.jpg"],"name":"Minted Black Shirt","pieces":[{"price":1800,"size":"S","stage":"onHand"}]},{"category":"Socks","images":["images\/10523f18a60d904a.jpg","images\/eaf3a93349e2288b.jpg","images\/fc19e762dacadcfd.jpg"],"name":"Neon green socks","pieces":[{"price":750,"size":"S\/M","stage":"onHand"},{"price":750,"size":"S\/M","stage":"onHand"}]},{"category":"Tights","images":["images\/4473545a5cda112d.jpg"],"name":"Neon tights v2","pieces":[{"price":2200,"size":"L","stage":"onHand"}]},{"category":"Singlet","images":["images\/53f52ed9a391b993.jpg","images\/a6f8a5afe8156531.jpg"],"name":"New white singlet","pieces":[{"price":1700,"size":"M","stage":"onHand"}]},{"category":"Tights","images":["images\/14fa6e4625f6aa1c.jpg","images\/d83e4b1c69cd3e9c.jpg","images\/34f066e292f1b5bd.jpg"],"name":"Red and yellow tights","pieces":[{"price":2400,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/5a465477557996fd.jpg"],"name":"Satisfy Monster Truck","pieces":[{"price":2700,"size":"S","stage":"onHand"}]},{"category":"Top","images":["images\/2cb1fd0f6b1a9588.jpg","images\/e6e992aac24ac987.jpg","images\/1bfbc549208e3703.jpg","images\/daceeb943f97874e.jpg","images\/6c0b761ce472aa99.jpg","images\/c9a50f2eb0bea669.jpg"],"name":"Satisfy x Oakley Shirt","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"M","stage":"onHand"},{"price":2400,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/21dc1a83fd3eceff.jpg"],"name":"Satisfy x Oakley x Dune","pieces":[{"price":2700,"size":"S","stage":"onHand"},{"price":2700,"size":"S","stage":"onHand"},{"price":2700,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/aa20a8de937719ce.jpg","images\/8feb8d97f7b47983.jpg"],"name":"Satisfy x Running Cult Member cutoff","pieces":[{"price":2500,"size":"S","stage":"onHand"}]},{"category":"Top","images":["images\/f1696958a8841851.jpg","images\/c3728fa3bd352044.jpg"],"name":"Satisfy x Running Cult Member Shirt White","pieces":[{"price":2700,"size":"S","stage":"onHand"}]},{"category":"Top","images":["images\/7590ab9d82b2a0c8.jpg"],"name":"Satisfy x Scorpion","pieces":[{"price":2700,"size":"S","stage":"onHand"},{"price":2700,"size":"M","stage":"onHand"}]},{"category":"Singlet","images":["images\/bffe079a442b2b00.jpg"],"name":"Seoul Singlet","pieces":[{"price":1700,"size":"S","stage":"onHand"}]},{"category":"Top","images":["images\/49f78af767d36da0.jpg"],"name":"Swirl running shirt","pieces":[{"price":1600,"size":"L","stage":"onHand"}]},{"category":"Top","images":["images\/8ecc722acade1454.jpg","images\/b6a6a3c5602147ac.jpg"],"name":"TClub shirt black","pieces":[{"price":1700,"size":"S","stage":"onHand"}]},{"category":"Top","images":["images\/7bf511eb00826402.jpg","images\/86c42fc141d673c1.jpg"],"name":"TClub Shirt Grey","pieces":[{"price":1700,"size":"S","stage":"onHand"}]},{"category":"Tights","images":["images\/ec40f25ba9275fc9.jpg"],"name":"Teal tights v2","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/1f06ece49f9d56fd.jpg","images\/8b7d44f694d0b56e.jpg","images\/c328aac33a3e61e6.jpg"],"name":"Tokyo LS","pieces":[{"price":2200,"size":"S","stage":"onHand"}]},{"category":"Singlet","images":["images\/54c0f342fef94e4a.jpg","images\/1bda7a1609cbd722.jpg"],"name":"UVU Beautiful Suffering","pieces":[{"price":1600,"size":"L","stage":"onHand"}]},{"category":"Singlet","images":["images\/3c23837e12cd44d0.jpg","images\/434e3074748c9251.jpg"],"name":"UVU Chicago Singlet","pieces":[{"price":1700,"size":"S","stage":"onHand"},{"price":1700,"size":"M","stage":"onHand"}]},{"category":"Tights","images":["images\/da129c8cd2c81222.jpg"],"name":"UVU Grey Halftights","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"L","stage":"onHand"}]},{"category":"Tights","images":["images\/f3070cf64375a68f.jpg"],"name":"UVU halftights - White","pieces":[{"price":2600,"size":"S","stage":"onHand"},{"price":2600,"size":"S","stage":"onHand"},{"price":2600,"size":"M","stage":"onHand"},{"price":2600,"size":"L","stage":"onHand"}]},{"category":"Tights","images":["images\/ff23f6b23c2f2d0e.jpg"],"name":"UVU halftights v2 Black Red","pieces":[{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"S","stage":"onHand"},{"price":2400,"size":"XL","stage":"onHand"},{"price":2400,"size":"XL","stage":"onHand"},{"price":2400,"size":"M","stage":"inTransit"},{"price":2400,"size":"M","stage":"inTransit"}]},{"category":"Top","images":["images\/4e88fb337994e469.jpg"],"name":"UVU logo cutoff - Blue","pieces":[{"price":1700,"size":"M","stage":"onHand"}]},{"category":"Socks","images":["images\/c8892e4c67084b58.jpg"],"name":"UVU R. Socks - Black Grey","pieces":[{"price":750,"size":"S\/M","stage":"onHand"}]},{"category":"Socks","images":["images\/275d4ecdba0cf6a0.jpg"],"name":"UVU R. Socks - Black Red","pieces":[{"price":750,"size":"S\/M","stage":"onHand"},{"price":750,"size":"S\/M","stage":"onHand"},{"price":750,"size":"S\/M","stage":"onHand"}]},{"category":"Socks","images":["images\/19ee4a25f5e62b52.jpg"],"name":"UVU R. Socks - White Grey","pieces":[{"price":750,"size":"S\/M","stage":"onHand"},{"price":750,"size":"S\/M","stage":"onHand"}]},{"category":"Top","images":["images\/343cfb4a0a59d3e1.jpg"],"name":"UVU Reverie Shirt","pieces":[{"price":1600,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/4969142a021bb097.jpg","images\/6f3e5cae1a19820d.jpg"],"name":"UVU Tokyo Cutoff","pieces":[{"price":1600,"size":"L","stage":"onHand"}]},{"category":"Singlet","images":["images\/3e327c5edf92031b.jpg"],"name":"UVU Tokyo Singlet","pieces":[{"price":1700,"size":"S","stage":"onHand"},{"price":1700,"size":"M","stage":"onHand"}]},{"category":"Top","images":["images\/8b2328cb686a6776.jpg"],"name":"UVU Wyoming Cutoff Beige","pieces":[{"price":1700,"size":"S","stage":"onHand"}]},{"category":"Socks","images":["images\/1fdecd3fc036254f.jpg"],"name":"White Performance Socks","pieces":[{"price":650,"size":"L\/XL","stage":"onHand"},{"price":650,"size":"L\/XL","stage":"onHand"},{"price":650,"size":"L\/XL","stage":"onHand"}]},{"category":"Top","images":["images\/19908bf627c5654d.jpg","images\/6e2cebe3bf6782f7.jpg"],"name":"White Running Equipment","pieces":[{"price":2700,"size":"S","stage":"onHand"}]},{"category":"Shorts","images":["images\/a732207e33b4e0e1.jpg","images\/4d0ce2c58825316d.jpg","images\/538e7e57bad4ed1d.jpg","images\/89e5bc69fdf182cd.jpg","images\/23c222ce00311287.jpg"],"name":"Light grey red split shorts","pieces":[{"eta":"2027-01-07T02:03:00Z","price":2600,"size":"S","stage":"ordered"},{"eta":"2027-01-07T02:03:00Z","price":2600,"size":"M","stage":"ordered"},{"eta":"2027-01-07T02:03:00Z","price":2600,"size":"L","stage":"ordered"},{"eta":"2027-01-07T02:03:00Z","price":2600,"size":"L","stage":"ordered"}]},{"category":"Singlet","images":["images\/bbe975150df1b86b.jpg","images\/842642bacc81f4c8.jpg","images\/5b31bff0e2b1b72e.jpg"],"name":"Berlin singlet","pieces":[]},{"category":"Other","images":["images\/9f28937f48abf155.jpg","images\/57c8f919837c5be0.jpg"],"name":"Black cap uvu","pieces":[]},{"category":"Tights","images":["images\/bfbe0e0bad8bb44f.jpg","images\/7c3c71eecec8e3ad.jpg","images\/fb7ed45228aa282b.jpg","images\/f544f91c0d8cdea3.jpg","images\/edc4aa9dcfe6ed12.jpg","images\/6ae034b8c4d9a7ea.jpg"],"name":"Black tights v1","pieces":[]},{"category":"Other","images":["images\/dcf79bbbc9ff3f6c.jpg"],"name":"Black with white highlights jogging pants","pieces":[]},{"category":"Other","images":["images\/0adaf40572696fd1.jpg","images\/332c547fe8e6651d.jpg"],"name":"Blue cap UVU","pieces":[]},{"category":"Shorts","images":["images\/1725a431c08926de.jpg","images\/d828dbd8ff5dbccb.jpg","images\/428abace02a8ef95.jpg","images\/1fe63dc77ac6d1ea.jpg"],"name":"Charcoal Split Shorts","pieces":[]},{"category":"Socks","images":["images\/ed399794ba65b6a2.jpg"],"name":"Elite socks","pieces":[]},{"category":"Socks","images":["images\/2c4fcdfd0c89795a.jpg"],"name":"Elite socks - Black logo","pieces":[]},{"category":"Tights","images":["images\/d4841308e8c00b78.jpg","images\/fa636ae22b73b272.jpg","images\/26a4ebab5590346e.jpg","images\/1683241148e4fd32.jpg","images\/46e5e0fcad4f8c52.jpg"],"name":"Grey Patterned Half Tights","pieces":[]},{"category":"Shorts","images":["images\/104a02621c501c38.jpg"],"name":"Grey split shorts","pieces":[]},{"category":"Tights","images":["images\/60989cab83164ed9.jpg"],"name":"Grey tights v1","pieces":[]},{"category":"Tights","images":["images\/6ce2be78376228c0.jpg","images\/a6f8a5afe8156531.jpg"],"name":"London tights v2","pieces":[]},{"category":"Singlet","images":["images\/b6c04db8fc5d8387.jpg"],"name":"New black singlet","pieces":[]},{"category":"Other","images":["images\/50dc700b50097330.jpg"],"name":"OG Windbreaker","pieces":[]},{"category":"Singlet","images":["images\/b07a89cdfc0737a0.jpg"],"name":"Paris running singlet","pieces":[]},{"category":"Socks","images":["images\/4c53caabb5839b4b.jpg","images\/d83e4b1c69cd3e9c.jpg","images\/34f066e292f1b5bd.jpg"],"name":"Red Swirl Socks","pieces":[]},{"category":"Top","images":["images\/93ebfcb5b29c22d6.jpg"],"name":"Satisfy Blue Eagle","pieces":[]},{"category":"Singlet","images":["images\/699b4c6dd2fc2073.jpg"],"name":"Satisfy SpaceO Singlet","pieces":[]},{"category":"Socks","images":["images\/7951dac0cc5f327b.jpg"],"name":"Training socks pink","pieces":[]},{"category":"Top","images":["images\/6acee99f160aae3c.jpg","images\/a5da0659ec706039.jpg","images\/c6507b1306b6d63f.jpg"],"name":"UVU black LS","pieces":[]},{"category":"Top","images":["images\/33aba5e26c320a7d.jpg"],"name":"UVU black shirt sleeves logo","pieces":[]},{"category":"Top","images":["images\/41023a6a1e059e05.jpg"],"name":"UVU logo cutoff","pieces":[]},{"category":"Other","images":["images\/b69ef20862f4db45.jpg","images\/58bcee05b3c6a813.jpg"],"name":"UVU purple gloves","pieces":[]},{"category":"Top","images":["images\/f92afaa15e2dc688.jpg"],"name":"UVU text cutoff shirt","pieces":[]},{"category":"Shorts","images":["images\/29606eae9f33ccd7.jpg"],"name":"UVU training shorts light grey","pieces":[]},{"category":"Top","images":["images\/8dda3f103851a849.jpg"],"name":"UVU Wyoming Cutoff Blue","pieces":[]}],"latest":[{"date":"2026-12-29T06:01:57Z","image":"images\/2cb1fd0f6b1a9588.jpg","name":"Satisfy x Oakley Shirt","size":"L"},{"date":"2026-12-29T06:01:57Z","image":"images\/41023a6a1e059e05.jpg","name":"UVU logo cutoff","size":"M"},{"date":"2026-12-29T06:01:57Z","image":"images\/c8892e4c67084b58.jpg","name":"UVU R. Socks - Black Grey","size":"S\/M"}],"sold":[{"category":"Top","image":"images\/2cb1fd0f6b1a9588.jpg","name":"Satisfy x Oakley Shirt","pieces":[{"date":"2026-12-29T06:32:34Z","size":"L","soldTo":"do•••ah"},{"date":"2026-12-19T02:16:31Z","size":"S","soldTo":"l•••_"},{"date":"2026-12-12T02:40:38Z","size":"M","soldTo":"go•••a0"},{"date":"2026-11-18T08:43:05Z","size":"L","soldTo":"th•••29"},{"date":"2026-11-10T03:51:29Z","size":"M","soldTo":"cu•••co"},{"date":"2026-11-09T14:19:37Z","size":"L","soldTo":"ju•••ay"},{"date":"2026-10-29T11:44:02Z","size":"S","soldTo":"to•••zy"}]},{"category":"Top","image":"images\/41023a6a1e059e05.jpg","name":"UVU logo cutoff","pieces":[{"date":"2026-12-29T06:32:34Z","size":"M","soldTo":"do•••ah"},{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"}]},{"category":"Socks","image":"images\/c8892e4c67084b58.jpg","name":"UVU R. Socks - Black Grey","pieces":[{"date":"2026-12-29T06:32:34Z","size":"S\/M","soldTo":"do•••ah"}]},{"category":"Tights","image":"images\/ed98c87e7f5bc881.jpg","name":"Black tights v2","pieces":[{"date":"2026-12-29T04:17:51Z","size":"M","soldTo":"Od•••ao"},{"date":"2026-12-29T04:17:51Z","size":"L","soldTo":"Od•••ao"},{"date":"2026-12-20T12:02:33Z","size":"L","soldTo":"Ad•••is"},{"date":"2026-12-08T13:49:26Z","size":"M","soldTo":"do•••ah"},{"date":"2026-12-07T04:08:29Z","size":"M","soldTo":"mi•••ez"},{"date":"2026-12-06T07:10:32Z","size":"M","soldTo":"co•••on"},{"date":"2026-12-04T07:09:17Z","size":"S","soldTo":"pe•••he"},{"date":"2026-11-25T02:45:45Z","size":"M","soldTo":"wi•••al"},{"date":"2026-11-14T16:37:41Z","size":"S","soldTo":"co•••to"},{"date":"2026-11-13T16:46:52Z","size":"M","soldTo":"k•••s"},{"date":"2026-11-13T14:09:24Z","size":"S","soldTo":"mi•••on"},{"date":"2026-11-12T10:16:41Z","size":"XL","soldTo":"ig•••ie"},{"date":"2026-10-22T15:17:33Z","size":"L","soldTo":"fr•••ae"},{"date":"2026-10-22T08:55:36Z","size":"M","soldTo":"km•••12"},{"date":"2026-10-22T08:14:24Z","size":"M","soldTo":"js•••as"},{"date":"2026-10-22T08:03:18Z","size":"L","soldTo":"ju•••ay"},{"date":"2026-10-13T18:38:39Z","size":"L","soldTo":"ad•••da"},{"date":"2026-10-13T18:02:57Z","size":"S","soldTo":"a•••n"},{"date":"2026-10-13T18:02:57Z","size":"M","soldTo":"bi•••l7"},{"date":"2026-10-13T18:02:57Z","size":"M","soldTo":"pi•••17"},{"date":"2026-10-13T18:02:57Z","size":"L","soldTo":"th•••ky"}]},{"category":"Socks","image":"images\/2c4fcdfd0c89795a.jpg","name":"Elite socks - Black logo","pieces":[{"date":"2026-12-29T04:17:51Z","size":"S\/M","soldTo":"Od•••ao"},{"date":"2026-12-24T12:51:24Z","size":"S\/M","soldTo":"Me•••lo"}]},{"category":"Socks","image":"images\/ce8638e051433a1d.jpg","name":"London Socks","pieces":[{"date":"2026-12-29T04:17:51Z","size":"L\/XL","soldTo":"Od•••ao"},{"date":"2026-12-09T19:29:36Z","size":"S\/M","soldTo":"do•••ah"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-10-22T08:03:18Z","size":"S","soldTo":"ju•••ay"},{"date":"2026-10-19T12:25:40Z","size":"S","soldTo":"un•••ne"},{"date":"2026-10-13T18:29:55Z","size":"L\/XL","soldTo":"ad•••da"}]},{"category":"Socks","image":"images\/10523f18a60d904a.jpg","name":"Neon green socks","pieces":[{"date":"2026-12-29T04:17:51Z","size":"L\/XL","soldTo":"Od•••ao"}]},{"category":"Socks","image":"images\/1fdecd3fc036254f.jpg","name":"White Performance Socks","pieces":[{"date":"2026-12-29T04:17:51Z","size":"L\/XL","soldTo":"Od•••ao"},{"date":"2026-12-23T11:45:36Z","size":"S\/M","soldTo":"do•••ah"},{"date":"2026-12-23T11:19:37Z","size":"S\/M","soldTo":"F•••s"},{"date":"2026-11-27T12:46:07Z","size":"S\/M","soldTo":"fa•••co"},{"date":"2026-11-24T14:42:01Z","size":"S\/M","soldTo":"k•••o"},{"date":"2026-11-13T23:06:48Z","size":"S\/M","soldTo":"k•••o"},{"date":"2026-11-01T11:36:02Z","size":"S\/M","soldTo":"d•••1"},{"date":"2026-10-22T15:17:33Z","size":"S\/M","soldTo":"fr•••ae"},{"date":"2026-10-13T18:02:57Z","size":"S\/M","soldTo":"k•••e"},{"date":"2026-10-13T18:02:57Z","size":"S\/M","soldTo":"k•••e"}]},{"category":"Socks","image":"images\/a65d2f71c5a9bb22.jpg","name":"Black Performance Socks","pieces":[{"date":"2026-12-29T02:32:11Z","size":"L\/XL","soldTo":"St•••ab"},{"date":"2026-12-10T15:14:08Z","size":"S\/M","soldTo":"ep•••il"},{"date":"2026-10-28T11:27:00Z","size":"S","soldTo":"k•••e"},{"date":"2026-10-24T16:56:00Z","size":"S","soldTo":"pi•••17"},{"date":"2026-10-22T04:09:51Z","size":"S","soldTo":"pi•••17"}]},{"category":"Tights","image":"images\/f1603b6d27ceb6a4.jpg","name":"Elite Tights - Black","pieces":[{"date":"2026-12-29T02:32:11Z","size":"L","soldTo":"St•••ab"},{"date":"2026-12-27T10:06:32Z","size":"M","soldTo":"da•••nj"},{"date":"2026-12-23T11:19:37Z","size":"M","soldTo":"F•••s"},{"date":"2026-12-08T13:49:21Z","size":"L","soldTo":"fr•••ae"},{"date":"2026-11-27T06:58:28Z","size":"S","soldTo":"ep•••il"},{"date":"2026-11-27T06:58:12Z","size":"M","soldTo":"ri•••ll"},{"date":"2026-11-23T08:33:25Z","size":"M","soldTo":"ge•••ao"},{"date":"2026-11-22T23:08:15Z","size":"S","soldTo":"ra•••ez"}]},{"category":"Tights","image":"images\/f3070cf64375a68f.jpg","name":"UVU halftights - White","pieces":[{"date":"2026-12-28T05:28:29Z","size":"S","soldTo":"J•••T"},{"date":"2026-12-11T07:43:49Z","size":"S","soldTo":"to•••zy"}]},{"category":"Tights","image":"images\/6ce2be78376228c0.jpg","name":"London tights v2","pieces":[{"date":"2026-12-28T03:20:16Z","size":"M","soldTo":"br•••85"},{"date":"2026-11-01T15:22:38Z","size":"S","soldTo":"un•••ne"},{"date":"2026-10-26T16:59:01Z","size":"L","soldTo":"de•••en"}]},{"category":"Shorts","image":"images\/104a02621c501c38.jpg","name":"Grey split shorts","pieces":[{"date":"2026-12-27T04:52:55Z","size":"M","soldTo":"F•••z"},{"date":"2026-10-30T06:17:17Z","size":"L","soldTo":"jo•••ez"}]},{"category":"Singlet","image":"images\/53f52ed9a391b993.jpg","name":"New white singlet","pieces":[{"date":"2026-12-27T04:52:55Z","size":"S","soldTo":"F•••z"},{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-12-09T19:29:36Z","size":"M","soldTo":"do•••ah"},{"date":"2026-11-24T14:42:01Z","size":"M","soldTo":"k•••o"},{"date":"2026-10-22T04:43:30Z","size":"L","soldTo":"po•••el"}]},{"category":"Shorts","image":"images\/2bb754052a85138b.jpg","name":"Blue split shorts","pieces":[{"date":"2026-12-26T14:13:44Z","size":"S","soldTo":"F•••z"},{"date":"2026-12-08T19:33:06Z","size":"M","soldTo":"fr•••53"},{"date":"2026-11-17T04:31:49Z","size":"L","soldTo":"po•••el"},{"date":"2026-11-13T23:06:48Z","size":"L","soldTo":"k•••o"},{"date":"2026-10-29T10:46:08Z","size":"M","soldTo":"si•••ed"},{"date":"2026-10-20T09:57:28Z","size":"XL","soldTo":"jo•••ez"},{"date":"2026-10-19T09:39:48Z","size":"L","soldTo":"ad•••da"}]},{"category":"Singlet","image":"images\/b6c04db8fc5d8387.jpg","name":"New black singlet","pieces":[{"date":"2026-12-26T14:13:44Z","size":"S","soldTo":"F•••z"},{"date":"2026-12-23T11:19:37Z","size":"M","soldTo":"F•••s"},{"date":"2026-12-14T10:24:36Z","size":"S","soldTo":"go•••a0"},{"date":"2026-12-06T07:10:47Z","size":"M","soldTo":"mi•••ez"},{"date":"2026-11-16T08:35:21Z","size":"L","soldTo":"th•••sh"},{"date":"2026-11-14T15:12:14Z","size":"S","soldTo":"ar•••qu"}]},{"category":"Shorts","image":"images\/273fc9ef27f70171.jpg","name":"Black split shorts","pieces":[{"date":"2026-12-24T12:51:24Z","size":"M","soldTo":"Me•••lo"},{"date":"2026-12-14T02:36:05Z","size":"M","soldTo":"h•••s"},{"date":"2026-11-27T06:58:22Z","size":"S","soldTo":"ep•••il"},{"date":"2026-10-24T16:55:45Z","size":"L","soldTo":"ri•••ll"},{"date":"2026-10-20T09:57:28Z","size":"XL","soldTo":"jo•••ez"},{"date":"2026-10-13T18:02:57Z","size":"M","soldTo":"da•••nj"}]},{"category":"Top","image":"images\/6acee99f160aae3c.jpg","name":"UVU black LS","pieces":[{"date":"2026-12-24T12:51:24Z","size":"S","soldTo":"Me•••lo"}]},{"category":"Top","image":"images\/4e88fb337994e469.jpg","name":"UVU logo cutoff - Blue","pieces":[{"date":"2026-12-24T12:51:24Z","size":"S","soldTo":"Me•••lo"}]},{"category":"Socks","image":"images\/19ee4a25f5e62b52.jpg","name":"UVU R. Socks - White Grey","pieces":[{"date":"2026-12-24T12:51:24Z","size":"S\/M","soldTo":"Me•••lo"},{"date":"2026-12-19T17:41:50Z","size":"S\/M","soldTo":"do•••ah"},{"date":"2026-12-19T02:19:17Z","size":"S\/M","soldTo":"ju•••ay"},{"date":"2026-12-19T02:19:17Z","size":"S\/M","soldTo":"ju•••ay"},{"date":"2026-12-19T02:19:17Z","size":"S\/M","soldTo":"ju•••ay"},{"date":"2026-12-08T14:14:20Z","size":"S\/M","soldTo":"ca•••vo"}]},{"category":"Other","image":"images\/0adaf40572696fd1.jpg","name":"Blue cap UVU","pieces":[{"date":"2026-12-23T11:45:36Z","size":"M","soldTo":"do•••ah"}]},{"category":"Singlet","image":"images\/699b4c6dd2fc2073.jpg","name":"Satisfy SpaceO Singlet","pieces":[{"date":"2026-12-23T11:45:36Z","size":"M","soldTo":"do•••ah"}]},{"category":"Tights","image":"images\/da129c8cd2c81222.jpg","name":"UVU Grey Halftights","pieces":[{"date":"2026-12-23T11:45:36Z","size":"M","soldTo":"do•••ah"}]},{"category":"Socks","image":"images\/ed399794ba65b6a2.jpg","name":"Elite socks","pieces":[{"date":"2026-12-23T11:19:37Z","size":"L","soldTo":"F•••s"},{"date":"2026-12-10T15:14:08Z","size":"S\/M","soldTo":"ep•••il"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-11-27T15:46:52Z","size":"S\/M","soldTo":"ja•••my"},{"date":"2026-11-09T14:19:37Z","size":"S","soldTo":"ju•••ay"}]},{"category":"Socks","image":"images\/4c53caabb5839b4b.jpg","name":"Red Swirl Socks","pieces":[{"date":"2026-12-23T11:19:37Z","size":"L\/XL","soldTo":"F•••s"},{"date":"2026-11-14T16:37:45Z","size":"S\/M","soldTo":"co•••to"}]},{"category":"Top","image":"images\/aa20a8de937719ce.jpg","name":"Satisfy x Running Cult Member cutoff","pieces":[{"date":"2026-12-22T08:32:21Z","size":"S","soldTo":"ep•••il"},{"date":"2026-12-14T04:50:10Z","size":"M","soldTo":"ad•••da"},{"date":"2026-11-27T12:47:29Z","size":"M","soldTo":"un•••ne"}]},{"category":"Top","image":"images\/f1696958a8841851.jpg","name":"Satisfy x Running Cult Member Shirt White","pieces":[{"date":"2026-12-22T08:32:21Z","size":"S","soldTo":"ep•••il"}]},{"category":"Singlet","image":"images\/bbe975150df1b86b.jpg","name":"Berlin singlet","pieces":[{"date":"2026-12-21T00:44:45Z","size":"XL","soldTo":"Ad•••is"}]},{"category":"Top","image":"images\/8ecc722acade1454.jpg","name":"TClub shirt black","pieces":[{"date":"2026-12-19T17:41:50Z","size":"S","soldTo":"do•••ah"},{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-10-29T10:46:08Z","size":"S","soldTo":"si•••ed"}]},{"category":"Top","image":"images\/8dda3f103851a849.jpg","name":"UVU Wyoming Cutoff Blue","pieces":[{"date":"2026-12-19T17:41:50Z","size":"M","soldTo":"do•••ah"}]},{"category":"Singlet","image":"images\/54c0f342fef94e4a.jpg","name":"UVU Beautiful Suffering","pieces":[{"date":"2026-12-12T03:56:40Z","size":"M","soldTo":"ep•••il"}]},{"category":"Top","image":"images\/4969142a021bb097.jpg","name":"UVU Tokyo Cutoff","pieces":[{"date":"2026-12-12T03:56:40Z","size":"M","soldTo":"ep•••il"}]},{"category":"Top","image":"images\/af37666ab33e3b2b.jpg","name":"Bandit Shirt","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-12-08T14:14:04Z","size":"S","soldTo":"ra•••ez"},{"date":"2026-11-22T02:08:46Z","size":"S","soldTo":"co•••to"},{"date":"2026-11-14T15:11:20Z","size":"S","soldTo":"co•••to"}]},{"category":"Other","image":"images\/50dc700b50097330.jpg","name":"OG Windbreaker","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-11-18T08:43:11Z","size":"M","soldTo":"k•••o"}]},{"category":"Top","image":"images\/21dc1a83fd3eceff.jpg","name":"Satisfy x Oakley x Dune","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-12-04T08:40:33Z","size":"M","soldTo":"qu•••zz"}]},{"category":"Top","image":"images\/33aba5e26c320a7d.jpg","name":"UVU black shirt sleeves logo","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"}]},{"category":"Tights","image":"images\/ff23f6b23c2f2d0e.jpg","name":"UVU halftights v2 Black Red","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"},{"date":"2026-12-08T14:14:00Z","size":"S","soldTo":"ra•••ez"}]},{"category":"Shorts","image":"images\/29606eae9f33ccd7.jpg","name":"UVU training shorts light grey","pieces":[{"date":"2026-12-10T15:14:08Z","size":"S","soldTo":"ep•••il"}]},{"category":"Tights","image":"images\/ec40f25ba9275fc9.jpg","name":"Teal tights v2","pieces":[{"date":"2026-12-09T19:29:36Z","size":"M","soldTo":"do•••ah"},{"date":"2026-11-19T06:41:58Z","size":"S","soldTo":"ga•••an"},{"date":"2026-10-19T09:40:14Z","size":"XL","soldTo":"f•••e"},{"date":"2026-10-19T09:39:48Z","size":"L","soldTo":"ad•••da"},{"date":"2026-10-13T18:37:21Z","size":"S","soldTo":"co•••to"}]},{"category":"Socks","image":"images\/275d4ecdba0cf6a0.jpg","name":"UVU R. Socks - Black Red","pieces":[{"date":"2026-12-08T14:14:20Z","size":"S\/M","soldTo":"ca•••vo"}]},{"category":"Socks","image":"images\/0612b55bc970a058.jpg","name":"Blue socks","pieces":[{"date":"2026-12-07T04:08:29Z","size":"S","soldTo":"mi•••ez"},{"date":"2026-10-28T11:27:00Z","size":"S","soldTo":"k•••e"},{"date":"2026-10-24T17:32:22Z","size":"S","soldTo":"ad•••da"}]},{"category":"Top","image":"images\/93ebfcb5b29c22d6.jpg","name":"Satisfy Blue Eagle","pieces":[{"date":"2026-11-27T12:47:36Z","size":"M","soldTo":"un•••ne"}]},{"category":"Singlet","image":"images\/bffe079a442b2b00.jpg","name":"Seoul Singlet","pieces":[{"date":"2026-11-27T12:46:38Z","size":"L","soldTo":"fa•••co"},{"date":"2026-11-25T02:45:41Z","size":"M","soldTo":"wi•••al"},{"date":"2026-11-13T23:06:48Z","size":"L","soldTo":"k•••o"},{"date":"2026-10-30T06:17:31Z","size":"L","soldTo":"wh•••ao"},{"date":"2026-10-22T04:43:34Z","size":"L","soldTo":"po•••el"}]},{"category":"Tights","image":"images\/4143a0f9163e72ec.jpg","name":"Elite Tights - Pink","pieces":[{"date":"2026-11-24T14:35:59Z","size":"M","soldTo":"mi•••on"},{"date":"2026-11-23T03:32:34Z","size":"S","soldTo":"da•••ey"}]},{"category":"Top","image":"images\/7bf511eb00826402.jpg","name":"TClub Shirt Grey","pieces":[{"date":"2026-11-24T14:35:59Z","size":"S","soldTo":"mi•••on"}]},{"category":"Other","image":"images\/b69ef20862f4db45.jpg","name":"UVU purple gloves","pieces":[{"date":"2026-11-13T23:06:48Z","size":"M","soldTo":"k•••o"},{"date":"2026-11-11T04:07:13Z","size":"M","soldTo":"po•••el"},{"date":"2026-10-20T09:57:22Z","size":"M","soldTo":"ad•••da"}]},{"category":"Tights","image":"images\/29c4ec1535d60621.jpg","name":"Blue tights v1","pieces":[{"date":"2026-11-12T08:17:09Z","size":"L","soldTo":"ga•••an"},{"date":"2026-10-26T16:59:01Z","size":"M","soldTo":"de•••en"}]},{"category":"Singlet","image":"images\/423382ecaa948ed6.jpg","name":"London Singlet","pieces":[{"date":"2026-11-01T15:22:54Z","size":"M","soldTo":"un•••ne"},{"date":"2026-10-22T08:03:18Z","size":"L","soldTo":"ju•••ay"}]},{"category":"Other","image":"images\/dcf79bbbc9ff3f6c.jpg","name":"Black with white highlights jogging pants","pieces":[{"date":"2026-10-22T04:43:40Z","size":"XL","soldTo":"po•••el"}]},{"category":"Top","image":"images\/f92afaa15e2dc688.jpg","name":"UVU text cutoff shirt","pieces":[{"date":"2026-10-22T04:43:26Z","size":"XL","soldTo":"po•••el"}]},{"category":"Tights","image":"images\/14fa6e4625f6aa1c.jpg","name":"Red and yellow tights","pieces":[{"date":"2026-10-22T04:43:21Z","size":"XL","soldTo":"po•••el"}]},{"category":"Other","image":"images\/9f28937f48abf155.jpg","name":"Black cap uvu","pieces":[{"date":"2026-10-19T09:39:42Z","size":"L","soldTo":"ad•••da"}]},{"category":"Tights","image":"images\/60989cab83164ed9.jpg","name":"Grey tights v1","pieces":[{"date":"2026-10-14T06:17:25Z","size":"L","soldTo":"co•••ly"}]},{"category":"Singlet","image":"images\/b07a89cdfc0737a0.jpg","name":"Paris running singlet","pieces":[{"date":"2026-10-13T18:34:41Z","size":"S","soldTo":"co•••to"},{"date":"2026-10-13T18:30:39Z","size":"XL","soldTo":"po•••el"}]}],"updated":"2027-01-01T04:55:51Z"}</script>
 <script>
 (function(){
   var data = JSON.parse(document.getElementById('data').textContent);
   data.sold = data.sold || []; data.latest = data.latest || [];
   var state = {stage:'all', q:'', cat:'', size:''};
   var $ = function(id){ return document.getElementById(id); };
+  var each = function(list,fn){ Array.prototype.forEach.call(list,fn); };
   var fmt = function(iso){ return new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric'}); };
   var esc = function(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
   var plural = function(n,w){ return n+' '+w+(n===1?'':'s'); };
   var RANK = ['XXS','XS','S','S/M','M','M/L','L','L/XL','XL','XXL','XXXL'];
   var rank = function(s){ var i = RANK.indexOf(String(s).toUpperCase()); return i<0 ? 99 : i; };
+  var bySize = function(a,b){ return rank(a)-rank(b) || a.localeCompare(b); };
   var free = function(p){ return p.reservedTo==null && p.soldTo==null; };
   var hand = function(p){ return p.stage==='onHand'; };
   var peso = function(n){ return '₱'+Number(n).toLocaleString('en-PH',{maximumFractionDigits:0}); };
+  var chevron = function(back){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(back?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'; };
+  function prices(pieces){ return pieces.filter(free).map(function(p){ return p.price; }).filter(function(n){ return n>0; }); }
   // Card price: one price, or "from" the lowest when sizes differ.
   function priceTag(pieces){
-    var ps = pieces.filter(free).map(function(p){ return p.price; }).filter(function(n){ return n>0; });
-    if(!ps.length) return '';
+    var ps = prices(pieces); if(!ps.length) return '';
     var lo = Math.min.apply(null,ps), hi = Math.max.apply(null,ps);
-    return '<div class="price">'+(lo<hi ? '<small>From</small>' : '')+peso(lo)+'</div>';
+    return '<span class="price">'+(lo<hi ? 'From ' : '')+peso(lo)+'</span>';
+  }
+  function photo(src,name,extra){
+    return src ? '<span class="ph"><img src="'+esc(src)+'" alt="'+esc(name)+'" loading="lazy" decoding="async">'+(extra||'')+'</span>'
+      : '<span class="ph none" aria-hidden="true">UVU</span>';
   }
 
   // How to order: any @handle links to Instagram; the first one powers the DM buttons.
@@ -316,85 +384,143 @@ footer a{color:var(--text)}
   $('order').innerHTML = esc(data.howToOrder).replace(/@([A-Za-z0-9._]*[A-Za-z0-9_])/g,
     '<a href="https://www.instagram.com/$1/" target="_blank" rel="noopener">@$1</a>');
   if(handle){
-    $('dm').href = dmURL; $('dm').textContent = 'Message @'+handle; $('dm').hidden = false;
-    Array.prototype.forEach.call(document.querySelectorAll('.ig'),function(a){ a.href = dmURL; a.textContent = '@'+handle; });
-    $('foot-ig').innerHTML = ' · <a href="https://www.instagram.com/'+esc(handle)+'/" target="_blank" rel="noopener">@'+esc(handle)+' on Instagram</a>';
+    $('dm').textContent = 'Message @'+handle;
+    each(document.querySelectorAll('.dm'),function(a){ a.href = dmURL; a.hidden = false; });
+    each(document.querySelectorAll('.ig'),function(a){ a.href = dmURL; a.textContent = '@'+handle; });
+    $('foot-ig').innerHTML = ' · <a href="'+esc(dmURL)+'" target="_blank" rel="noopener">@'+esc(handle)+' on Instagram</a>';
   }
   $('updated').textContent = 'Updated ' + new Date(data.updated).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
 
   // Totals
   var all = []; data.items.forEach(function(it){ it.pieces.forEach(function(p){ all.push(p); }); });
-  var nReady = all.filter(function(p){ return free(p) && hand(p); }).length;
-  var nWay = all.filter(function(p){ return free(p) && !hand(p); }).length;
+  var ready = all.filter(function(p){ return free(p) && hand(p); });
+  var nReady = ready.length, nWay = all.filter(function(p){ return free(p) && !hand(p); }).length;
   var nSold = data.sold.reduce(function(n,g){ return n+g.pieces.length; },0);
+  var day = Math.floor(Date.now()/864e5);
 
-  // Race bibs
-  [['onHand',nReady,'Ready now'],['incoming',nWay,'On the way'],['sold',nSold,'Delivered']].forEach(function(b){
-    var el = document.createElement('button');
-    el.className = 'bib'; el.innerHTML = '<b>'+b[1]+'</b><span>'+b[2]+'</span>';
-    el.setAttribute('aria-label', b[1]+' '+b[2]);
-    el.onclick = function(){ setStage(b[0]); $('shop').scrollIntoView(); };
-    $('bibs').appendChild(el);
-  });
+  // Hero: the New Year line shows in January only, then the standing one returns.
+  if(new Date().getMonth()===0) $('h1').innerHTML = 'New year.<em>New kit.</em>';
+  if(nReady){
+    var low = prices(ready);
+    $('live').textContent = plural(nReady,'piece')+' ready now'+(low.length ? ', from '+peso(Math.min.apply(null,low)) : '')+'. ';
+  }
+  if(nReady || nWay){
+    $('go').textContent = nReady ? 'Shop ready stock' : 'Reserve incoming stock';
+    $('go').onclick = function(){ jump(nReady ? 'onHand' : 'incoming'); };
+    $('go').hidden = false;
+  }
 
-  // Full gallery banner: opens every item, with any search or filter cleared.
+  // Opens part of the shop with any search or filter cleared.
+  function jump(stage,size){
+    state.q = ''; state.cat = ''; state.size = size||''; $('q').value = '';
+    if(!size) $('filters').scrollLeft = 0;
+    setStage(stage); $('shop').scrollIntoView();
+  }
+
+  // Full gallery: a hero button and the photo wall.
+  var pictured = data.items.filter(function(i){ return i.images.length; });
   if(data.items.length){
-    var covers = data.items.filter(function(i){ return i.images.length; }), pick = [];
-    for(var n=0, want=Math.min(5,covers.length); n<want; n++) pick.push(covers[Math.floor(n*covers.length/want)].images[0]);
-    $('gal').innerHTML = (pick.length ? '<span class="gal-ph">'+pick.map(function(src){ return '<img src="'+esc(src)+'" alt="">'; }).join('')+'</span>' : '')+
-      '<span class="gal-t"><span><b class="disp">See all '+plural(data.items.length,'item')+'</b><small>Our full gallery, available or not</small></span><i aria-hidden="true">→</i></span>';
-    $('gal').onclick = function(){ state.q=''; state.cat=''; $('q').value=''; setStage('gallery'); $('shop').scrollIntoView(); };
-    $('gal').hidden = false;
+    var label = 'See all '+plural(data.items.length,'item');
+    var n = Math.min(12, pictured.length - pictured.length%4), wall = '';
+    for(var w=0; w<n; w++) wall += '<img src="'+esc(pictured[(Math.floor(w*pictured.length/n)+day)%pictured.length].images[0])+'" alt="" loading="lazy" decoding="async">';
+    $('gal').textContent = label;
+    $('wall').innerHTML = (wall ? '<span class="pics">'+wall+'</span>' : '')+
+      '<span class="t"><span><span class="h">'+label+'</span><span class="s">Our full gallery, available or not</span></span><span class="round">'+chevron()+'</span></span>';
+    [$('gal'),$('wall')].forEach(function(b){ b.onclick = function(){ jump('gallery'); }; b.hidden = false; });
+  }
+
+  // Ready-now rail: up to 10 items, mixed across types, a different mix each day.
+  var pool = pictured.filter(function(i){ return i.pieces.some(function(p){ return free(p) && hand(p); }); }), picks = [];
+  if(pool.length<3){ pool = pictured; $('rail-t').textContent = 'From the gallery'; }
+  var groups = {}; pool.forEach(function(i){ (groups[i.category] = groups[i.category]||[]).push(i); });
+  for(var r=0; r<pool.length && picks.length<10; r++) Object.keys(groups).forEach(function(k){
+    var g = groups[k]; if(r<g.length && picks.length<10) picks.push({item:g[(day+r)%g.length]});
+  });
+  if(picks.length){
+    picks.forEach(function(e){ e.pieces = e.item.pieces; });
+    $('rail').innerHTML = picks.map(function(e,i){
+      return '<button class="pick" data-i="'+i+'" >'+photo(e.item.images[0],'').replace(i<5 ? 'loading="lazy" ' : '','')+
+        '<span class="nm">'+esc(e.item.name)+'</span>'+priceTag(e.pieces)+'</button>';
+    }).join('');
+    $('rail').onclick = function(e){ var b = e.target.closest('.pick'); if(b) open(picks,+b.dataset.i); };
+    $('r-prev').onclick = function(){ $('rail').scrollBy({left:-$('rail').clientWidth*.7}); };
+    $('r-next').onclick = function(){ $('rail').scrollBy({left:$('rail').clientWidth*.7}); };
+    $('picks').hidden = false;
+  }
+
+  // Size finder
+  var sizes = {}; all.filter(free).forEach(function(p){ if(p.size) sizes[p.size] = (sizes[p.size]||0)+1; });
+  var sizeKeys = Object.keys(sizes).sort(bySize);
+  if(sizeKeys.length){
+    $('sizes').innerHTML = '<h2>What’s your size?</h2><p class="s">Tap it to see only what you can get.</p><div>'+sizeKeys.map(function(s){
+      return '<button data-s="'+esc(s)+'" aria-label="Size '+esc(s)+', '+plural(sizes[s],'piece')+'">'+esc(s)+'<small>'+plural(sizes[s],'piece')+'</small></button>'; }).join('')+'</div>';
+    $('sizes').onclick = function(e){ var b = e.target.closest('button'); if(b) jump('all',b.dataset.s); };
+    $('sizes').hidden = false;
+  }
+
+  // Next drop
+  var row = function(src,name,sub){ return '<span class="r">'+photo(src,'')+'<span><span class="nm">'+esc(name)+'</span><small>'+esc(sub)+'</small></span></span>'; };
+  var incoming = all.filter(function(p){ return !hand(p); });
+  if(incoming.length){
+    var etas = incoming.map(function(p){ return p.eta; }).filter(Boolean).sort();
+    var when = 'Next drop: date to be announced', drop = incoming;
+    if(etas.length){
+      var days = Math.ceil((new Date(etas[0]) - Date.now())/864e5);
+      // Only what lands that day; undated stock stays out of a dated drop.
+      drop = incoming.filter(function(p){ return p.eta && fmt(p.eta)===fmt(etas[0]); });
+      when = days>1 ? 'Next drop lands in '+days+' days' : days===1 ? 'Next drop lands tomorrow' : 'Next drop arrives any day now';
+    }
+    drop = drop.filter(free);
+    var due = data.items.filter(function(i){ return i.pieces.some(function(p){ return drop.indexOf(p)>=0; }); }).slice(0,2);
+    $('drop').innerHTML = '<span class="h">'+when+'</span><span class="s">'+(etas.length ? fmt(etas[0])+' · ' : '')+(drop.length ? plural(drop.length,'piece')+' open to reserve' : 'All spoken for')+'</span>'+
+      (due.length ? '<span class="list">'+due.map(function(i){
+        var left = i.pieces.filter(function(p){ return drop.indexOf(p)>=0; });
+        return row(i.images[0],i.name,left.map(function(p){ return p.size||'One size'; }).filter(function(s,k,a){ return a.indexOf(s)===k; }).sort(bySize).join(', '));
+      }).join('')+'</span>' : '');
+    $('drop').onclick = function(){ jump('incoming'); };
+    $('drop').hidden = false;
   }
 
   // Just sold
   if(data.latest.length){
-    $('latest').innerHTML = '<h2><i class="pulse"></i>Fresh off the line</h2><div class="feed-row">'+data.latest.map(function(s){
-      return '<div class="sold-item">'+(s.image ? '<img class="th" src="'+esc(s.image)+'" alt="" loading="lazy">' : '<div class="th"></div>')+
-        '<div style="min-width:0"><b>'+esc(s.name)+'</b><span>'+esc(s.size||'One size')+' · '+fmt(s.date)+'</span></div><i class="stamp">Sold</i></div>';
-    }).join('')+'</div>';
+    $('latest').innerHTML = '<span class="h">Just sold</span><span class="s">'+(nSold ? plural(nSold,'piece')+' delivered so far' : 'Fresh out the door')+'</span><span class="list">'+
+      data.latest.map(function(s){ return row(s.image,s.name,(s.size||'One size')+' · '+fmt(s.date)); }).join('')+'</span>';
+    $('latest').onclick = function(){ jump('sold'); };
     $('latest').hidden = false;
   }
 
-  // Next drop
-  var incoming = all.filter(function(p){ return !hand(p); });
-  if(incoming.length){
-    var etas = incoming.map(function(p){ return p.eta; }).filter(Boolean).sort();
-    var when = 'ETA to be announced';
-    if(etas.length){
-      var days = Math.ceil((new Date(etas[0]) - Date.now())/864e5);
-      when = days>1 ? 'lands in '+days+' days ('+fmt(etas[0])+')' : days===1 ? 'lands tomorrow' : 'arriving any day now';
-    }
-    $('drop').innerHTML = '<b>Next drop</b> '+esc(when)+' · '+(nWay ? plural(nWay,'piece')+' still open →' : 'all spoken for');
-    $('drop').onclick = function(){ setStage('incoming'); $('shop').scrollIntoView(); };
-    $('drop').hidden = false;
-  }
-
   // Stage tabs + category / size chips
-  var stages = [['gallery','Full gallery',plural(data.items.length,'item')],['all','Current stock',nReady+nWay],['onHand','Ready now',nReady],['incoming','On the way',nWay],['sold','Sold and Delivered',nSold]];
-  stages.forEach(function(s){
+  [['gallery','Full gallery',plural(data.items.length,'item')],['all','Current stock',nReady+nWay],['onHand','Ready now',nReady],['incoming','On the way',nWay],['sold','Sold and Delivered',nSold]].forEach(function(s){
     var b = document.createElement('button');
-    b.className='tab'+(s[0]==='gallery'?' all':''); b.dataset.v=s[0]; b.innerHTML = esc(s[1])+'<small>'+s[2]+'</small>';
-    b.onclick=function(){ setStage(s[0]); };
+    b.className = 'tab'+(s[0]==='gallery'?' all':''); b.dataset.v = s[0]; b.innerHTML = esc(s[1])+'<small>'+s[2]+'</small>';
+    b.onclick = function(){ setStage(s[0]); toTop(); };
     $('stages').appendChild(b);
   });
   // Sizes filter what you can still get, which the gallery isn't about.
-  function setStage(v){ state.stage=v; if(v==='gallery') state.size=''; render(); }
+  function setStage(v){ state.stage = v; if(v==='gallery') state.size = ''; render(true); }
+  // After a filter change deep in the list, go back to where the results start.
+  function toTop(){ if($('shop').getBoundingClientRect().top<-200) $('shop').scrollIntoView(); }
   var cats = {}; data.items.concat(data.sold).forEach(function(i){ cats[i.category]=1; });
-  var sizes = {}; all.filter(free).forEach(function(p){ if(p.size) sizes[p.size]=1; });
-  function chip(kind,label,value){
-    return '<button class="chip" data-k="'+kind+'" data-v="'+esc(value)+'" aria-pressed="'+(state[kind]===value)+'">'+esc(label)+'</button>';
-  }
-  function drawFilters(){
-    var c = Object.keys(cats).sort(), s = Object.keys(sizes).sort(function(a,b){ return rank(a)-rank(b) || a.localeCompare(b); });
-    $('filters').innerHTML = '<span class="lbl">Type</span>'+chip('cat','All','')+c.map(function(x){ return chip('cat',x,x); }).join('')+
-      (s.length && state.stage!=='gallery' ? '<span class="sep"></span><span class="lbl">My size</span>'+chip('size','Any','')+s.map(function(x){ return chip('size',x,x); }).join('') : '');
-  }
+  function chip(kind,label,value){ return '<button class="chip" data-k="'+kind+'" data-v="'+esc(value)+'">'+esc(label)+'</button>'; }
+  $('filters').innerHTML = '<span class="lbl">Type</span>'+chip('cat','All','')+Object.keys(cats).sort().map(function(x){ return chip('cat',x,x); }).join('')+
+    (sizeKeys.length ? '<span class="lbl n2 sz">My size</span>'+chip('size','Any','')+sizeKeys.map(function(x){ return chip('size',x,x); }).join('') : '');
   $('filters').addEventListener('click',function(e){
     var b = e.target.closest('.chip'); if(!b) return;
-    state[b.dataset.k] = b.dataset.v; render();
+    state[b.dataset.k] = b.dataset.v; render(true); toTop();
   });
-  $('q').addEventListener('input',function(e){ state.q=e.target.value.trim().toLowerCase(); render(); });
+  $('q').addEventListener('input',function(e){ state.q = e.target.value.trim().toLowerCase(); render(); });
+  // Marks the active tab and chips, and slides a hidden one into view on small screens.
+  function mark(list,on){
+    each(list.children,function(b){
+      if(b.tagName!=='BUTTON') return;
+      var yes = on(b); b.setAttribute('aria-pressed',yes);
+      if(yes && (b.dataset.v || list.id==='stages')){
+        var l = list.getBoundingClientRect(), r = b.getBoundingClientRect();
+        if(drawn && r.left<l.left+16) list.scrollLeft += r.left-l.left-20;
+        else if(drawn && r.right>l.right-16) list.scrollLeft += r.right-l.right+20;
+      }
+    });
+  }
 
   function etaText(p){
     if(hand(p)) return 'On hand';
@@ -406,81 +532,83 @@ footer a{color:var(--text)}
     if(!state.q) return true;
     return (name+' '+category).toLowerCase().indexOf(state.q)>=0 || pieces.some(function(p){ return String(p.size).toLowerCase()===state.q; });
   }
-  function photo(images,name,badge){
-    var inner = images.length ? '<img src="'+esc(images[0])+'" alt="'+esc(name)+'" loading="lazy">' : 'UVU';
-    return '<div class="ph'+(images.length?'':' none')+'">'+inner+badge+(images.length>1 ? '<span class="more">'+images.length+' photos</span>' : '')+'</div>';
+  function card(images,name,stat,rest){
+    return '<button class="card" data-i="'+(shown.length-1)+'"'+(shown.length<9 ? ' style="animation-delay:'+(shown.length-1)*35+'ms"' : '')+'>'+
+      photo(images[0],name,images.length>1 ? '<span class="more">'+images.length+' photos</span>' : '')+stat+'<span class="nm">'+esc(name)+'</span>'+rest+'</button>';
   }
 
-  var shown = [];
-  function render(){
-    Array.prototype.forEach.call($('stages').children,function(b){ b.setAttribute('aria-pressed', b.dataset.v===state.stage); });
-    drawFilters();
-    var gallery = state.stage==='gallery';
-    $('shop-title').textContent = gallery ? 'The full gallery' : 'The shelf';
-    $('grid').classList.toggle('gallery',gallery);
-    var html = '', pcs = 0; shown = [];
-    if(state.stage==='sold'){
-      data.sold.forEach(function(g){
-        if(!matches(g.name,g.category,g.pieces)) return;
-        var last = g.pieces.map(function(p){ return p.date; }).filter(Boolean).sort().pop();
-        pcs += g.pieces.length; shown.push({sold:g});
-        html += '<button class="card sold-card" data-i="'+(shown.length-1)+'" style="animation-delay:'+Math.min(shown.length*40,400)+'ms">'+
-          photo(g.image?[g.image]:[],g.name,'<span class="badge gone">Sold &amp; delivered</span>')+
-          '<div class="cb"><div class="cat">'+esc(g.category)+'</div><h3>'+esc(g.name)+'</h3>'+
-          '<div class="meta">'+plural(g.pieces.length,'piece')+' delivered'+(last ? ' · last '+fmt(last) : '')+'</div></div></button>';
-      });
-      $('count').textContent = pcs ? plural(pcs,'piece')+' sold and delivered · '+plural(shown.length,'item') : '';
-      $('grid').innerHTML = html || '<p class="empty">No sales to show here yet.</p>';
-      return;
-    }
-    data.items.forEach(function(item){
+  var shown = [], drawn = false;
+  function render(fresh){
+    var gallery = state.stage==='gallery', html = '', pcs = 0; shown = [];
+    each(document.querySelectorAll('.sz,[data-k=size]'),function(el){ el.hidden = gallery; });
+    mark($('stages'),function(b){ return b.dataset.v===state.stage; });
+    mark($('filters'),function(b){ return b.dataset.v===state[b.dataset.k]; });
+    $('shop-title').textContent = gallery ? 'The full gallery.' : 'Shop the shelf.';
+    // Cards rise in when a view opens, not on every search keystroke.
+    $('grid').className = 'grid'+(gallery?' gallery':'')+(fresh?' fresh':'');
+    if(state.stage==='sold') data.sold.forEach(function(g){
+      if(!matches(g.name,g.category,g.pieces)) return;
+      var last = g.pieces.map(function(p){ return p.date; }).filter(Boolean).sort().pop();
+      pcs += g.pieces.length; shown.push({sold:g});
+      html += card(g.image?[g.image]:[],g.name,'<span class="stat">Sold and delivered</span>',
+        '<span class="meta">'+plural(g.pieces.length,'piece')+(last ? ' · last '+fmt(last) : '')+'</span>');
+    });
+    else data.items.forEach(function(item){
       var pieces = item.pieces.filter(function(p){ return gallery || state.stage==='all' || (state.stage==='onHand') === hand(p); });
       // "My size" means a piece you can still get.
       var sizeOK = !state.size || pieces.some(function(p){ return p.size===state.size && free(p); });
       if((!pieces.length && !gallery) || !sizeOK || !matches(item.name,item.category,pieces)) return;
-      var ready = pieces.filter(function(p){ return free(p)&&hand(p); }).length, way = pieces.filter(function(p){ return free(p)&&!hand(p); }).length;
-      var eta = pieces.filter(function(p){ return free(p)&&!hand(p)&&p.eta; }).map(function(p){ return p.eta; }).sort()[0];
-      var badge = ready ? '<span class="badge ready">Ready now</span>'
-        : way ? '<span class="badge way">On the way'+(eta ? ' · '+fmt(eta) : '')+'</span>'
-        : '<span class="badge gone">'+(pieces.length ? 'All spoken for' : 'Not available')+'</span>';
+      var open = pieces.filter(free), here = open.filter(hand).length, way = open.length-here;
+      var eta = open.filter(function(p){ return !hand(p)&&p.eta; }).map(function(p){ return p.eta; }).sort()[0];
+      var stat = here ? '<span class="stat ready">Ready now</span>'
+        : way ? '<span class="stat way">On the way'+(eta ? ' · '+fmt(eta) : '')+'</span>'
+        : '<span class="stat">'+(pieces.length ? 'All spoken for' : 'Not available')+'</span>';
       // Available sizes only; sold-out and reserved sizes stay off the card.
       var by = {};
-      pieces.filter(free).forEach(function(p){ var k=p.size||'One size'; by[k]=by[k]||{r:0,w:0}; by[k][hand(p)?'r':'w']++; });
-      var pills = Object.keys(by).sort(function(a,b){ return rank(a)-rank(b); }).map(function(k){
+      open.forEach(function(p){ var k = p.size||'One size'; by[k] = by[k]||{r:0,w:0}; by[k][hand(p)?'r':'w']++; });
+      var pills = Object.keys(by).sort(bySize).map(function(k){
         var n = by[k].r+by[k].w;
         return '<span class="pill'+(by[k].r?'':' w')+'">'+esc(k)+(n>1?' ×'+n:'')+'</span>';
       }).join('');
-      var meta = [ready ? ready+' ready' : '', way ? way+' on the way' : ''].filter(Boolean).join(' · ') || 'All spoken for';
-      pcs += pieces.length; shown.push({item:item,pieces:pieces});
-      html += '<button class="card" data-i="'+(shown.length-1)+'" style="animation-delay:'+Math.min(shown.length*40,400)+'ms">'+
-        photo(item.images||[],item.name,badge)+
-        '<div class="cb"><div class="cat">'+esc(item.category)+'</div><h3>'+esc(item.name)+'</h3>'+priceTag(pieces)+(pills ? '<div class="pills">'+pills+'</div>' : '')+'<div class="meta">'+meta+'</div></div></button>';
+      var meta = here && way ? here+' ready · '+way+' on the way' : '';
+      pcs += state.size ? open.filter(function(p){ return p.size===state.size; }).length : pieces.length; shown.push({item:item,pieces:pieces});
+      html += card(item.images||[],item.name,stat,priceTag(pieces)+(pills ? '<span class="pills">'+pills+'</span>' : '')+(meta ? '<span class="meta">'+meta+'</span>' : ''));
     });
-    $('count').textContent = shown.length ? plural(shown.length,'item')+(gallery ? '' : ' · '+plural(pcs,'piece')) : '';
-    $('grid').innerHTML = html || '<p class="empty">Nothing matches right now. Try another size or type, or check back after the next drop.</p>';
+    var filtered = state.q || state.cat || state.size;
+    $('count').textContent = !shown.length ? '' : state.stage==='sold' ? plural(pcs,'piece')+' sold and delivered · '+plural(shown.length,'item')
+      : plural(shown.length,'item')+(gallery ? '' : ' · '+plural(pcs,'piece'));
+    $('grid').innerHTML = html || '<p class="empty">'+(filtered ? 'Nothing matches right now. Try another size or type.<br><button class="btn" id="clear">Clear filters</button>'
+      : state.stage==='sold' ? 'No sales to show here yet.' : 'Nothing here right now. Check back after the next drop.')+'</p>';
   }
 
   // Detail sheet
-  var dlg = $('dlg');
+  var dlg = $('dlg'), list = [], at = 0;
   $('grid').addEventListener('click',function(e){
-    var c = e.target.closest('.card'); if(!c) return;
-    open(shown[+c.dataset.i]);
+    if(e.target.id==='clear'){ state.q = state.cat = state.size = ''; $('q').value = ''; render(true); $('stages').querySelector('[aria-pressed=true]').focus({preventScroll:true}); return; }
+    var c = e.target.closest('.card'); if(c) open(shown,+c.dataset.i);
   });
-  function open(entry){
-    var it = entry.item || entry.sold, images = entry.item ? (it.images||[]) : (it.image?[it.image]:[]);
+  function open(from,i){ list = from; at = i; show(); dlg.showModal(); }
+  function show(){
+    var entry = list[at], it = entry.item || entry.sold, images = entry.item ? (it.images||[]) : (it.image?[it.image]:[]);
     var gal = images.length ? '<div class="slides">'+images.map(function(src,i){
         return '<img src="'+esc(src)+'" alt="'+esc(it.name)+' photo '+(i+1)+' of '+images.length+'">'; }).join('')+'</div>'+
-      (images.length>1 ? '<button class="nav prev" aria-label="Previous photo">‹</button><button class="nav next" aria-label="Next photo">›</button><div class="dots">'+
-        images.map(function(_,i){ return '<i'+(i?'':' class="on"')+'></i>'; }).join('')+'</div>' : '')
-      : '<div class="ph none" style="height:100%;min-height:220px;aspect-ratio:auto">UVU</div>';
-    var rows = entry.item ? entry.pieces.map(function(p){
-      var cls = p.soldTo!=null ? 'sold' : p.reservedTo!=null ? 'res' : 'avail';
+      (images.length>1 ? '<button class="round nav prev" aria-label="Previous photo">'+chevron(true)+'</button><button class="round nav next" aria-label="Next photo">'+chevron()+'</button><div class="dots"><span>'+
+        images.map(function(_,i){ return '<i'+(i?'':' class="on"')+'></i>'; }).join('')+'</span></div>' : '')
+      : '<div class="ph none">UVU</div>';
+    // Identical open pieces share one row; reserved and sold ones keep their own.
+    var lines = [];
+    if(entry.item) entry.pieces.forEach(function(p){
+      var same = free(p) && lines.filter(function(l){ return free(l.p) && l.p.size===p.size && l.p.price===p.price && l.p.stage===p.stage && l.p.eta===p.eta; })[0];
+      if(same) same.n++; else lines.push({p:p,n:1});
+    });
+    var rows = entry.item ? lines.map(function(l){
+      var p = l.p, cls = p.soldTo!=null ? 'sold' : p.reservedTo!=null ? 'res' : 'avail';
       var label = p.soldTo!=null ? 'Sold to '+esc(p.soldTo||'a customer') : p.reservedTo!=null ? 'Reserved to '+esc(p.reservedTo||'someone') : 'Available';
       var head = 'Item: '+it.name+'\nSize: '+(p.size||'One size')+'\nPrice shown on site: '+peso(p.price);
       var msg = hand(p)
         ? "Hi! I'd like to order:\n"+head+'\n\nName:\nDelivery address / meetup in Taft:\nPayment method: GCash / Maya / Bank transfer\n\nPlease confirm if available and the total with shipping. Thank you!'
         : "Hi! I'd like to reserve:\n"+head+'\nETA shown on site: '+(p.eta ? fmt(p.eta) : 'TBA')+'\n\nName:\nPayment method: GCash / Maya / Bank transfer\n\nI understand a reservation needs at least 50% payment. Please confirm the reservation and total. Thank you!';
-      var sub = (cls==='avail' && p.price ? peso(p.price)+' · ' : '')+etaText(p);
+      var sub = (cls==='avail' && p.price ? peso(p.price)+' · ' : '')+etaText(p)+(l.n>1 ? ' · '+l.n+' pieces' : '');
       return '<li><span class="size">'+esc(p.size||'—')+'</span><span class="st '+cls+'"><b>'+label+'</b><small>'+esc(sub)+'</small></span>'+
         (cls==='avail' && dmURL ? '<a class="btn primary small" href="'+dmURL+'" target="_blank" rel="noopener" data-msg="'+esc(msg)+'">'+(hand(p)?'Order':'Reserve')+'</a>' : '<span></span>')+'</li>';
     }) : it.pieces.map(function(p){
@@ -488,30 +616,46 @@ footer a{color:var(--text)}
     });
     var ask = "Hi! I'd like to ask about:\nItem: "+it.name+'\n\nWill it be available? Thank you!';
     var body = rows.length ? '<ul class="rows">'+rows.join('')+'</ul>'
-      : '<p class="hint">Not available right now.</p>'+(dmURL ? '<p><a class="btn primary" href="'+dmURL+'" target="_blank" rel="noopener" data-msg="'+esc(ask)+'">Ask about this item</a></p><p class="hint">We copy a ready message for you. Paste it in the DM and send.</p>' : '');
-    dlg.innerHTML = '<button class="x" aria-label="Close">×</button><div class="dl"><div class="dl-g">'+gal+'</div><div class="dl-b">'+
-      '<div class="cat">'+esc(it.category)+'</div><h2 class="disp">'+esc(it.name)+'</h2>'+(entry.item ? priceTag(entry.pieces) : '')+body+
-      (entry.item && rows.length && dmURL ? '<p class="hint">Tap Order or Reserve and we copy a ready message for you. Paste it in the DM and send. Shipping is added to the price. No COD. <a href="#how" class="howlink">How to order</a></p>' : '')+'</div></div>';
-    dlg.showModal();
+      : '<p class="hint">Not available right now.</p>'+(dmURL ? '<p class="ask"><a class="btn primary" href="'+dmURL+'" target="_blank" rel="noopener" data-msg="'+esc(ask)+'">Ask about this item</a></p><p class="hint">We copy a ready message for you. Paste it in the DM and send.</p>' : '');
+    dlg.innerHTML = '<button class="round x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dl"><div class="dl-g">'+gal+'</div><div class="dl-b">'+
+      '<p class="cat">'+esc(it.category)+'</p><h2 id="dlg-t">'+esc(it.name)+'</h2>'+(entry.item ? priceTag(entry.pieces) : '')+body+
+      (entry.item && dmURL && entry.pieces.some(free) ? '<p class="hint">Tap Order or Reserve and we copy a ready message for you. Paste it in the DM and send. Shipping is added to the price. No COD. <a href="#how" class="howlink">How to order</a></p>' : '')+'</div></div>'+
+      (list.length>1 ? '<div class="step"><button data-go="-1" aria-describedby="dlg-t"'+(at ? '' : ' disabled')+'>'+chevron(true)+'Previous</button><span>'+(at+1)+' of '+list.length+'</span><button data-go="1" aria-describedby="dlg-t"'+(at<list.length-1 ? '' : ' disabled')+'>Next'+chevron()+'</button></div>' : '');
+    // Scroll events don't bubble, so the photo dots listen on the strip itself.
+    // Photos shaped like the frame fill it; others show whole.
+    each(dlg.querySelectorAll('.slides img'),function(m){ m.onload = function(){ if(Math.abs(m.naturalWidth/m.naturalHeight-m.clientWidth/m.clientHeight)<.1) m.style.objectFit = 'cover'; }; });
+    var strip = dlg.querySelector('.slides'), dots = dlg.querySelectorAll('.dots i');
+    if(dots.length) strip.onscroll = function(){
+      var i = Math.round(strip.scrollLeft/strip.clientWidth);
+      each(dots,function(d,k){ d.className = k===i ? 'on' : ''; });
+    };
   }
+  function go(by){
+    if(!list[at+by]) return;
+    at += by; show();
+    var b = dlg.querySelector('[data-go="'+by+'"]');
+    (b && !b.disabled ? b : dlg.querySelector('.x')).focus();
+  }
+  dlg.addEventListener('keydown',function(e){
+    if(e.target.closest('.slides')) return;
+    if(e.key==='ArrowRight') go(1); else if(e.key==='ArrowLeft') go(-1);
+  });
   dlg.addEventListener('click',function(e){
     if(e.target===dlg || e.target.closest('.x') || e.target.closest('.howlink')){ dlg.close(); return; }
+    var step = e.target.closest('[data-go]');
+    if(step){ go(+step.dataset.go); return; }
     var nav = e.target.closest('.nav');
-    if(nav){ var s = dlg.querySelector('.slides'); s.scrollBy({left:(nav.classList.contains('next')?1:-1)*s.clientWidth,behavior:'smooth'}); return; }
+    if(nav){ var s = dlg.querySelector('.slides'); s.scrollBy({left:(nav.classList.contains('next')?1:-1)*s.clientWidth}); return; }
     var a = e.target.closest('[data-msg]');
     if(a && navigator.clipboard){ navigator.clipboard.writeText(a.dataset.msg).then(function(){ toast('Message copied. Paste it in the DM.'); },function(){}); }
   });
-  dlg.addEventListener('scroll',function(e){
-    var el = e.target; if(!el.classList || !el.classList.contains('slides')) return;
-    var i = Math.round(el.scrollLeft/el.clientWidth), dots = dlg.querySelectorAll('.dots i');
-    for(var k=0;k<dots.length;k++) dots[k].className = k===i ? 'on' : '';
-  },true);
   function toast(text){
     var t = document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=text;
-    document.body.appendChild(t); setTimeout(function(){ t.remove(); },2600);
+    // Inside the open sheet: the page behind it is covered.
+    (dlg.open ? dlg : document.body).appendChild(t); setTimeout(function(){ t.remove(); },2600);
   }
 
-  render();
+  render(); drawn = true;
 })();
 </script>
 </body>
